@@ -45,7 +45,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
         key={state.called ?? "none"}
         className={cx("numeral animate-[sheet-in_300ms_var(--ease-drawer)] leading-none tracking-[-0.04em]", big ? "text-[clamp(6rem,24vw,18rem)] text-huddle-yellow" : "text-[clamp(5rem,18vw,14rem)]")}
       >
-        {state.called ?? "—"}
+        {state.called ?? <span className={cx("block py-[0.35em] font-sans text-[clamp(1.4rem,3vw,2rem)] font-medium tracking-[-0.02em]", big ? "text-night-text" : "text-slate")}>No number called yet</span>}
       </p>
       {calledEntry?.name && !big && <p className="mt-2 text-lg text-ink/70">{calledEntry.name}</p>}
     </div>
