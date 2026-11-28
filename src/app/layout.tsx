@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Host_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Host_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
 
 const hostGrotesk = Host_Grotesk({
@@ -13,6 +13,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   weight: ["500"],
 });
+
+/* Framer-landing test: editorial serif + small sans. */
+const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+
+/** Sets the theme before first paint so there's no flash: a saved choice wins, otherwise the device decides. */
+const themeScript = `try{var t=localStorage.getItem("huddle:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const description =
   "Seats, numbers and recordings for churches and community events. Share one link. No app to download, no password to remember.";
@@ -28,7 +35,10 @@ export const viewport: Viewport = { themeColor: "#f6f6f3" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hostGrotesk.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${hostGrotesk.variable} ${geistMono.variable} ${newsreader.variable} ${geist.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">{children}</body>
     </html>
   );

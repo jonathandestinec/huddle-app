@@ -199,3 +199,72 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────────────────────── Framer-landing test ─────────────────────────
+ * Dark-first editorial: near-black ground, warm off-white type, one warm red accent.
+ * Light twin for light devices. A saved choice (data-theme) beats the device setting.
+ */
+.fl {
+  --fl-bg: #f4f1ec;
+  --fl-raised: #ebe7e0;
+  --fl-fg: #151413;
+  --fl-muted: #6e6a64;
+  --fl-line: rgb(21 20 19 / 0.1);
+  --fl-glass: rgb(244 241 236 / 0.62);
+  --fl-pill-bg: #151413;
+  --fl-pill-fg: #f4f1ec;
+  --fl-accent: #d9472b;
+  --fl-scrim: rgb(21 20 19 / 0.35);
+  background: var(--fl-bg);
+  color: var(--fl-fg);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fl {
+    --fl-bg: #0e0d0c;
+    --fl-raised: #1a1917;
+    --fl-fg: #f3efe8;
+    --fl-muted: #8c877f;
+    --fl-line: rgb(243 239 232 / 0.1);
+    --fl-glass: rgb(26 25 23 / 0.55);
+    --fl-pill-bg: #f3efe8;
+    --fl-pill-fg: #0e0d0c;
+    --fl-scrim: rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] .fl {
+  --fl-bg: #0e0d0c;
+  --fl-raised: #1a1917;
+  --fl-fg: #f3efe8;
+  --fl-muted: #8c877f;
+  --fl-line: rgb(243 239 232 / 0.1);
+  --fl-glass: rgb(26 25 23 / 0.55);
+  --fl-pill-bg: #f3efe8;
+  --fl-pill-fg: #0e0d0c;
+  --fl-scrim: rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+.fl-serif {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+/* Endless photo strip: constant linear speed, pauses under the pointer. */
+@keyframes fl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.fl-marquee {
+  animation: fl-marquee var(--fl-marquee-dur, 60s) linear infinite;
+}
+.fl-marquee-wrap:hover .fl-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-marquee {
+    animation-duration: 240s;
+  }
+}
