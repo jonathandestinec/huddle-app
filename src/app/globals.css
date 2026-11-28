@@ -148,6 +148,64 @@ button {
   animation-delay: calc(320ms + var(--i, 0) * 55ms);
 }
 
+/* Hero pills bob gently at rest, each on its own beat. */
+@keyframes pill-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -7px; rotate: -1.2deg; }
+}
+.pill-float {
+  animation: pill-float var(--float-dur, 4.6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+/* "It's you": a ring that pulses out from the card once it lights up. */
+@keyframes turn-ring {
+  from { box-shadow: 0 0 0 0 rgb(254 241 108 / 0.9); }
+  to { box-shadow: 0 0 0 26px rgb(254 241 108 / 0); }
+}
+.turn-ring {
+  animation: turn-ring 1.4s var(--ease-out) 3;
+}
+
+/* Made-for chips: rest at their tilt, wiggle when you point at them. */
+@keyframes chip-wiggle {
+  0%, 100% { rotate: var(--r, 0deg); }
+  30% { rotate: calc(var(--r, 0deg) - 6deg); }
+  65% { rotate: calc(var(--r, 0deg) + 4deg); }
+}
+.chip-wiggle {
+  rotate: var(--r, 0deg);
+  transition: scale 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-wiggle:hover {
+    animation: chip-wiggle 500ms var(--ease-out);
+    scale: 1.06;
+  }
+}
+
+/* The recording's scrub bar. */
+.recording-range {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-huddle-yellow) var(--pct, 0%), rgb(255 255 255 / 0.22) var(--pct, 0%));
+  cursor: pointer;
+}
+.recording-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-huddle-yellow);
+}
+.recording-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-huddle-yellow);
+}
+
 /* Hover lift only where hover is real (not on touch). */
 @media (hover: hover) and (pointer: fine) {
   .hover-lift {
@@ -163,6 +221,11 @@ button {
   .hero-enter > *,
   .pill-drop > * {
     animation-name: fade-in;
+  }
+  .pill-float,
+  .turn-ring,
+  .chip-wiggle:hover {
+    animation: none;
   }
   [class*="animate-[sheet-in"] {
     animation-name: fade-in !important;

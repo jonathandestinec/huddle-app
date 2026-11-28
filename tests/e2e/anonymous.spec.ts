@@ -16,10 +16,10 @@ test("anonymous picker: no name asked, one number per phone, host sees a count",
   const eventUrl = page.url().split("?")[0];
 
   await page.getByRole("button", { name: "Number Picker: add to event" }).click();
-  await page.getByRole("radio", { name: /Anonymous/ }).click();
+  await page.getByRole("radio", { name: /Fully anonymous/ }).click();
   await expect(page.getByRole("radio", { name: /People who pay/ })).toBeDisabled();
   await page.getByRole("button", { name: "Add to event", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Number Picker: change settings" })).toContainText("Anonymous");
+  await expect(page.getByRole("button", { name: "Number Picker: change settings" })).toContainText(/anonymous/i);
 
   await page.getByRole("tab", { name: /Share/ }).click();
   await page.getByRole("button", { name: "Publish event" }).click();

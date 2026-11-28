@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CanopyIcon, NoteIcon, PlayIcon, StubIcon } from "@/components/Icons";
+import { DoorScreen } from "@/components/marketing/DoorScreen";
+import { Faq } from "@/components/marketing/Faq";
+import { GuestDemo } from "@/components/marketing/GuestDemo";
+import { HeroPills } from "@/components/marketing/HeroPills";
+import { Receipt } from "@/components/marketing/Receipt";
+import { RecordingPlayer } from "@/components/marketing/RecordingPlayer";
 import { Mark, MarkTile } from "@/components/Mark";
 import { buttonClass, cx } from "@/components/styles";
 
@@ -95,18 +101,6 @@ function Nav() {
   );
 }
 
-/** `m` is the phone position [left, bottom]; pills without one only show from the sm breakpoint. */
-const heroPills: { label: string; tone: Parameters<typeof Pill>[0]["tone"]; left: string; bottom: number; rotate?: number; m?: [string, number] }[] = [
-  { label: "Seat reserved", tone: "yellow", left: "-2%", bottom: 56, m: ["-6%", 34] },
-  { label: "You’re number 47", tone: "coral", left: "17%", bottom: 84, rotate: -14, m: ["30%", 96] },
-  { label: "Family WhatsApp", tone: "white", left: "15%", bottom: 10 },
-  { label: "Missed it? Watch tonight", tone: "pink", left: "33%", bottom: 30 },
-  { label: "One link", tone: "sky", left: "56%", bottom: 70, m: ["50%", 22] },
-  { label: "Pay on your phone", tone: "lilac", left: "54%", bottom: 8, rotate: 4 },
-  { label: "No password", tone: "white", left: "74%", bottom: 44 },
-  { label: "It’s you", tone: "yellow", left: "87%", bottom: 92, rotate: 12, m: ["80%", 70] },
-];
-
 function Hero() {
   return (
     <section className={cx(wrap, "relative pb-[200px] pt-24 text-center sm:pb-[240px] sm:pt-[150px]")}>
@@ -134,19 +128,7 @@ function Hero() {
           </a>
         </div>
       </div>
-      <div aria-hidden="true" className="pill-drop absolute inset-x-0 bottom-0 h-[170px] text-left">
-        {heroPills.map((p, i) => (
-          <span
-            key={p.label}
-            className={cx("absolute bottom-[var(--mb)] left-[var(--ml)] sm:bottom-[var(--b)] sm:left-[var(--l)]", !p.m && "hidden sm:block")}
-            style={{ "--l": p.left, "--b": `${p.bottom}px`, "--ml": p.m?.[0] ?? p.left, "--mb": `${p.m?.[1] ?? p.bottom}px`, "--i": i } as CSSProperties}
-          >
-            <Pill tone={p.tone} style={p.rotate ? { transform: `rotate(${p.rotate}deg)` } : undefined}>
-              {p.label}
-            </Pill>
-          </span>
-        ))}
-      </div>
+      <HeroPills />
     </section>
   );
 }
@@ -176,7 +158,6 @@ function Idea() {
   );
 }
 
-const object = "rounded-[28px] bg-surface p-[30px] shadow-object";
 
 function Guests() {
   return (
@@ -189,36 +170,7 @@ function Guests() {
         </h2>
         <Eyebrow>02 · For guests</Eyebrow>
       </div>
-      <div className="grid gap-6 md:grid-cols-3">
-        <article className={cx(object, "flex flex-col gap-5")}>
-          <span className="eyebrow text-slate">08:10 · The link arrives</span>
-          <h3 className="heading text-[1.75rem] tracking-[-0.03em]">Save a seat.</h3>
-          <div role="img" aria-label="Seats filling up: yours is reserved, some are still free" className="grid grid-cols-6 gap-[7px]">
-            {Array.from({ length: 12 }, (_, i) => (
-              <span
-                key={i}
-                className={cx("h-[30px] rounded-[9px]", i < 7 ? "bg-ink" : i === 7 ? "bg-huddle-yellow shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-mist")}
-              />
-            ))}
-          </div>
-          <p className="text-[0.95rem] text-slate">Yours is reserved. 38 seats left for everyone else.</p>
-        </article>
-        <article className={cx(object, "flex flex-col gap-5")}>
-          <span className="eyebrow text-slate">10:55 · At the table</span>
-          <h3 className="heading text-[1.75rem] tracking-[-0.03em]">Take a number.</h3>
-          <div role="img" aria-label="Your number is 47, now calling 41" className="flex items-center rounded-full bg-night p-2">
-            <span className="numeral flex h-12 w-12 items-center justify-center rounded-full bg-huddle-yellow text-[0.8rem]">41</span>
-            <span className="-mx-0.5 h-3 flex-1 bg-huddle-yellow" />
-            <span className="numeral flex h-12 w-12 items-center justify-center rounded-full bg-[#8f918a] text-[0.8rem]">47</span>
-          </div>
-          <p className="text-[0.95rem] text-slate">Now calling 41. Keep the page open; it lights up when it’s you.</p>
-        </article>
-        <article className="flex flex-col gap-3.5 rounded-[28px] bg-huddle-yellow p-[30px]">
-          <span className="eyebrow">11:40 · Your turn</span>
-          <span className="numeral text-[6.875rem] leading-[0.85] tracking-[-0.04em]">47</span>
-          <h3 className="heading text-[1.75rem] tracking-[-0.03em]">It’s you. Head on up.</h3>
-        </article>
-      </div>
+      <GuestDemo />
     </section>
   );
 }
@@ -269,26 +221,7 @@ function Hosts() {
             Open Host Live
           </Link>
         </div>
-        <div aria-hidden="true" className="flex flex-col gap-6 rounded-[28px] bg-night p-8">
-          <div className="flex justify-between text-sm text-night-text">
-            <span>Harvest service</span>
-            <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-huddle-yellow" />
-              Live
-            </span>
-          </div>
-          <div className="flex items-baseline gap-[18px]">
-            <span className="numeral text-[clamp(5.5rem,10vw,8.75rem)] leading-[0.85] tracking-[-0.04em] text-huddle-yellow">41</span>
-            <span className="text-[1.375rem]">Now calling</span>
-          </div>
-          <div className="numeral flex flex-wrap gap-2 text-[0.8rem] !tracking-normal">
-            {["NEXT 42", "43", "44", "18 WAITING"].map((t) => (
-              <span key={t} className="rounded-full bg-night-raised px-3.5 py-[9px]">
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
+        <DoorScreen />
       </div>
     </section>
   );
@@ -311,51 +244,16 @@ function Missed() {
       </div>
       <div className="relative h-[420px] overflow-hidden rounded-[32px] md:h-[520px]">
         <Image src="/brand/gele.jpg" alt="A woman in a gold gele smiling" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-[50%_30%]" />
-        <div aria-hidden="true" className="absolute inset-x-5 bottom-5 flex items-center gap-3.5 rounded-full bg-[rgb(26_22_14/0.72)] p-3 text-paper">
-          <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-ink">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5l12 7-12 7z" />
-            </svg>
-          </span>
-          <span className="min-w-0 flex-1 truncate text-[1.0625rem]">Harvest service · full recording</span>
-          <span className="numeral pr-3 text-[0.9rem] !tracking-normal">1:12:06</span>
-        </div>
+        <RecordingPlayer />
       </div>
     </section>
   );
 }
 
 function Pricing() {
-  const tab = "eyebrow absolute -right-3 rounded-[6px_999px_999px_6px] py-[9px] pl-3.5 pr-[18px] !tracking-normal";
   return (
     <section id="pricing" className={cx(wrap, "grid scroll-mt-6 items-center gap-12 pt-28 md:grid-cols-2 md:gap-24 md:pt-[140px]")}>
-      <article className="relative order-2 flex max-w-[520px] flex-col gap-[22px] rounded-[32px] bg-surface px-7 py-10 shadow-object sm:px-10 sm:py-11 md:order-1">
-        <span aria-hidden="true" className={cx(tab, "top-12 bg-huddle-yellow")}>
-          SAT
-        </span>
-        <span aria-hidden="true" className={cx(tab, "top-[104px] bg-huddle-lilac")}>
-          SUN
-        </span>
-        <span aria-hidden="true" className={cx(tab, "top-[160px] bg-huddle-pink")}>
-          MON
-        </span>
-        <span className="eyebrow text-slate">Example receipt</span>
-        <h3 className="heading pr-[70px] text-[2.125rem] leading-[1.05] tracking-[-0.03em]">Paid on the link, straight to the host.</h3>
-        <dl className="numeral flex flex-col gap-2.5 border-t border-dashed border-[#d9d9d3] pt-[18px] text-[0.9rem] !tracking-normal">
-          <div className="flex justify-between">
-            <dt>Recording access</dt>
-            <dd>₦2,000</dd>
-          </div>
-          <div className="flex justify-between text-slate">
-            <dt>Huddle fee · 5%</dt>
-            <dd>−₦100</dd>
-          </div>
-          <div className="flex justify-between border-t border-line pt-2.5">
-            <dt>To the host’s bank</dt>
-            <dd>₦1,900</dd>
-          </div>
-        </dl>
-      </article>
+      <Receipt />
       <div className="order-1 flex flex-col gap-[26px] md:order-2">
         <Eyebrow>06 · Money</Eyebrow>
         <h2 className={h2}>
@@ -389,7 +287,7 @@ function MadeFor() {
       <ul className="flex max-w-[980px] flex-wrap justify-center gap-3">
         {chips.map(([label, tone, rot]) => (
           <li key={label}>
-            <Pill tone={tone} style={rot ? { transform: `rotate(${rot}deg)` } : undefined}>
+            <Pill tone={tone} className="chip-wiggle" style={{ "--r": `${rot ?? 0}deg` } as CSSProperties}>
               {label}
             </Pill>
           </li>
@@ -417,14 +315,7 @@ function Questions() {
         <Eyebrow>08 · Questions</Eyebrow>
         <h2 className={h2}>Asked at the door.</h2>
       </div>
-      <div className="flex flex-col border-b border-line">
-        {faqs.map(([q, a]) => (
-          <div key={q} className="flex flex-col gap-2 border-t border-line py-6">
-            <h3 className="text-xl font-medium">{q}</h3>
-            <p className="text-base leading-relaxed text-slate">{a}</p>
-          </div>
-        ))}
-      </div>
+      <Faq items={faqs} />
     </section>
   );
 }

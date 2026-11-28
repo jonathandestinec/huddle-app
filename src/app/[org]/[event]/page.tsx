@@ -1,3 +1,4 @@
+import { CalendarIcon, PinIcon } from "@/components/Icons";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SoundToggle } from "@/components/SoundToggle";
@@ -45,12 +46,12 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
       <h1 className="mt-3 heading text-[2.9rem] leading-[1.02]">{event.title}</h1>
       <dl className="mt-4 space-y-2 text-[1.05rem]">
         <div className="flex gap-3">
-          <dt aria-label="When">🗓️</dt>
+          <dt aria-label="When" className="pt-0.5 text-slate"><CalendarIcon size={18} /></dt>
           <dd className="font-semibold">{formatEventTime(event.startsAt)}</dd>
         </div>
         {event.venue && (
           <div className="flex gap-3">
-            <dt aria-label="Where">📍</dt>
+            <dt aria-label="Where" className="pt-0.5 text-slate"><PinIcon size={18} /></dt>
             <dd>{event.venue}</dd>
           </div>
         )}
