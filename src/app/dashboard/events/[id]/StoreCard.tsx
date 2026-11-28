@@ -1,4 +1,5 @@
 "use client";
+import { NamedIcon, type IconName } from "@/components/Icons";
 import { pickerMode } from "@/functions/number-picker/config";
 import { useState } from "react";
 import { FunctionEditor, type EditorFunction } from "@/functions/FunctionEditor";
@@ -11,6 +12,7 @@ export function StoreCard({
   hasBank,
   label,
   description,
+  icon,
   initial,
   extra,
 }: {
@@ -18,7 +20,7 @@ export function StoreCard({
   hasBank: boolean;
   label: string;
   description: string;
-  emoji: string;
+  icon: IconName;
   initial: EditorFunction;
   extra?: React.ReactNode;
 }) {
@@ -27,7 +29,7 @@ export function StoreCard({
   const mode = initial.type === "number_picker" ? pickerMode(initial.config) : null;
 
   return (
-    <div className={cx("rounded-[28px] border transition-colors duration-300", added ? "border-ink/80 bg-huddle-yellow/20" : "border-ink/[0.12] bg-surface")}>
+    <div className={cx("rounded-[28px] border transition-colors duration-300", added ? "border-ink/80 bg-huddle-yellow/20" : "border-transparent bg-surface shadow-object")}>
       <button
         type="button"
         aria-expanded={open}
@@ -35,11 +37,14 @@ export function StoreCard({
         aria-label={`${label}: ${added ? "change settings" : "add to event"}`}
         className="flex w-full items-center gap-4 rounded-[28px] p-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 sm:px-6"
       >
+        <span className={cx("hidden h-11 w-11 shrink-0 items-center justify-center rounded-full sm:flex", added ? "bg-ink text-paper" : "bg-mist text-ink")}>
+          <NamedIcon name={icon} size={20} />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2 text-[1.05rem] font-semibold">
             {label}
             {added && (
-              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">
+              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-paper">
                 ✓ Added · {gateBadge[initial.gate]}
                 {mode === "anonymous" ? " · Anonymous" : mode === "private" ? " · Email only" : ""}
               </span>

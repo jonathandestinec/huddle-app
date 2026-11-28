@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/Icons";
 import { extraContentConfigSchema } from "./extra-content/config";
 import { numberPickerConfigSchema } from "./number-picker/config";
 import { rsvpConfigSchema } from "./rsvp/config";
@@ -12,7 +13,7 @@ const definitions: Record<FunctionType, FunctionDefinition<any>> = {
     type: "rsvp",
     label: "RSVP & Seats",
     description: "Let people reserve a seat. Set a limit if space is tight.",
-    emoji: "🪑",
+    icon: "chair",
     configSchema: rsvpConfigSchema,
     defaultConfig: { capacity: null },
     // Lazy import keeps the registry free of import cycles (logic → gating → registry).
@@ -22,7 +23,7 @@ const definitions: Record<FunctionType, FunctionDefinition<any>> = {
     type: "number_picker",
     label: "Number Picker",
     description: "Everyone picks their own number. You call them out live.",
-    emoji: "🔢",
+    icon: "card",
     configSchema: numberPickerConfigSchema,
     defaultConfig: { min: 1, max: 100 },
     onEntitled: (ctx) => import("./number-picker/logic").then((m) => m.numberPickerOnEntitled(ctx)),
@@ -31,7 +32,7 @@ const definitions: Record<FunctionType, FunctionDefinition<any>> = {
     type: "extra_content",
     label: "Extra Content",
     description: "Share recordings, notes and slides with the people you choose.",
-    emoji: "🎧",
+    icon: "headphones",
     configSchema: extraContentConfigSchema,
     defaultConfig: {},
   },
@@ -44,10 +45,10 @@ export function getFunctionDefinition(type: FunctionType): FunctionDefinition<an
 }
 
 /** Shown in the store as "Coming soon". */
-export const COMING_SOON = [
-  { label: "Voting & Polls", emoji: "📊", description: "Live polls with real-time results." },
-  { label: "Q&A Queue", emoji: "🙋", description: "Moderated questions with host controls." },
-  { label: "Shoutout", emoji: "📣", description: "Paid live messages from your audience." },
-  { label: "Forum Access", emoji: "💬", description: "A private discussion space per event." },
-  { label: "Certificate", emoji: "🎓", description: "Auto-generated certificates after the event." },
+export const COMING_SOON: { label: string; icon: IconName; description: string }[] = [
+  { label: "Voting & Polls", icon: "poll", description: "Live polls with real-time results." },
+  { label: "Q&A Queue", icon: "question", description: "Moderated questions with host controls." },
+  { label: "Shoutout", icon: "megaphone", description: "Paid live messages from your audience." },
+  { label: "Forum Access", icon: "chat", description: "A private discussion space per event." },
+  { label: "Certificate", icon: "certificate", description: "Auto-generated certificates after the event." },
 ];

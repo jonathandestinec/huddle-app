@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/Icons";
 import type { ZodType } from "zod";
 import type { Tx } from "@/lib/db/client";
 import type * as s from "@/lib/db/schema";
@@ -24,7 +25,8 @@ export interface FunctionDefinition<Config = unknown> {
   type: FunctionType;
   label: string;
   description: string;
-  emoji: string;
+  /** Line icon from components/Icons. */
+  icon: IconName;
   configSchema: ZodType<Config>;
   defaultConfig: Config;
   onEntitled?(ctx: EntitledContext): Promise<void>;
