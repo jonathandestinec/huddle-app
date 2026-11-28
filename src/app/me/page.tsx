@@ -5,7 +5,7 @@ import { formatEventTime } from "@/lib/events/time";
 import { getMyHuddles, meAccess } from "@/lib/me/queries";
 import { LoginForm } from "../login/LoginForm";
 
-export const metadata = { title: "My Huddles" };
+export const metadata = { title: "Your events" };
 
 export default async function MePage() {
   const session = await getSession();
@@ -15,7 +15,7 @@ export default async function MePage() {
       <main className="flex flex-1 items-center justify-center px-4 py-16">
         <div className="w-full max-w-sm">
           <h1 className="heading text-4xl">
-            Your <span className="text-faint">huddles</span>
+            Your events
           </h1>
           <p className="mt-2 text-slate">Enter the email you used, and we&apos;ll send you a link to see your numbers, seats and content.</p>
           <LoginForm callbackURL="/me" />
@@ -28,7 +28,7 @@ export default async function MePage() {
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
       <p className="text-sm text-slate">Hi {session!.user.name.split(" ")[0]}</p>
-      <h1 className="heading text-5xl">My huddles</h1>
+      <h1 className="heading text-5xl">Your events</h1>
       {huddles.length === 0 ? (
         <div className="mt-16 flex flex-col items-center text-center">
           <MarkTile size={72} />

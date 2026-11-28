@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { playSound } from "@/lib/sound";
 
-/* The "missed it" recording, playable: press play, watch it run, tap the bar to skip ahead. Time runs fast so you can see the whole service go by. */
+/* The recording, playable: press play, watch it run, tap the bar to skip ahead. Time runs fast so you can see the whole service go by. */
 
 const LENGTH = 1 * 3600 + 12 * 60 + 6; // 1:12:06
 const SPEED = 90; // seconds of service per real second
@@ -15,10 +15,10 @@ const fmt = (s: number) => {
 };
 
 const chapters = [
-  { at: 0, label: "Opening hymn" },
-  { at: 14 * 60, label: "Thanksgiving dance" },
+  { at: 0, label: "Opening worship" },
+  { at: 14 * 60, label: "Announcements" },
   { at: 31 * 60, label: "Sermon" },
-  { at: 58 * 60, label: "Harvest auction" },
+  { at: 58 * 60, label: "Closing prayer" },
 ];
 
 export function RecordingPlayer() {
@@ -75,7 +75,7 @@ export function RecordingPlayer() {
           )}
         </button>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[1.0625rem]">Harvest service · full recording</span>
+          <span className="block truncate text-[1.0625rem]">Sunday service · full recording</span>
           <span className="block truncate text-sm text-[#d8d4c8]" aria-live="polite">
             {playing || t > 0 ? chapter.label : "Unlocked for everyone who joined"}
           </span>

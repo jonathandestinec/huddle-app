@@ -82,7 +82,7 @@ function Nav() {
             <StubIcon /> For guests
           </a>
           <a href="#missed" className={link}>
-            <PlayIcon /> Missed it
+            <PlayIcon /> Recordings
           </a>
           <a href="#pricing" className={link}>
             <NoteIcon /> Pricing
@@ -107,17 +107,16 @@ function Hero() {
       <div className="hero-enter">
         <p className="mb-[22px] flex items-center justify-center gap-2 text-sm text-slate">
           <span className="h-2 w-2 rounded-full bg-huddle-yellow-deep shadow-[0_0_0_3px_var(--color-huddle-yellow-soft)]" />
-          Seats, numbers and recordings on one link
+          Free to set up. 5% only when you charge.
         </p>
         <h1 className="heading text-[clamp(2.4rem,5.4vw,4.875rem)] leading-[1.08] tracking-[-0.04em]">
           Save a seat <InlinePhoto src="/brand/chairs.jpg" alt="Stacks of red plastic chairs" width="1.7em" />, take a number
           <br className="hidden sm:block" /> and enjoy the day{" "}
-          <InlinePhoto src="/brand/aso-ebi.jpg" alt="Three friends in matching aso-ebi" width="2.3em" position="50% 35%" />
-          <br className="hidden sm:block" /> under one canopy.
+          <InlinePhoto src="/brand/friends.jpg" alt="Three friends dressed up for an event" width="2.3em" position="50% 35%" />.
         </h1>
         <p className={cx(lede, "mx-auto mt-7 max-w-[36rem]")}>
-          Seats, numbers and recordings for <span className="font-medium text-ink">churches, owambes</span> and{" "}
-          <span className="font-medium text-ink">community days</span>. One link on the family WhatsApp. No app, no password.
+          Seats, numbers and recordings for <span className="font-medium text-ink">churches</span> and{" "}
+          <span className="font-medium text-ink">community events</span>. Share one link. No app to download, no password to remember.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <Link href="/login" className={buttonClass("dark")}>
@@ -140,19 +139,17 @@ function Idea() {
       <div className="flex flex-col gap-[26px]">
         <Eyebrow>01 · The idea</Eyebrow>
         <h2 className={h2}>
-          Every gathering already has a system.
+          Your event already runs a certain way.
           <br />
-          <span className="text-faint">Huddle gives it a phone.</span>
+          <span className="text-faint">Huddle puts it online.</span>
         </h2>
       </div>
       <div className="grid gap-7 text-base leading-relaxed text-slate sm:grid-cols-2">
         <p>
-          {who("The usher")} knows every row. {who("The aunty")} saves three seats for family. {who("The caller")} reads the next number.
+          {who("Reserving seats")}, {who("handing out numbers")}, {who("calling people up")}, {who("sharing the recording")} afterwards. You already do
+          all of it.
         </p>
-        <p>
-          {who("The cousin")} films for the ones abroad. {who("The treasurer")} sits at the table. Huddle never replaces them. It just hands each
-          one a link.
-        </p>
+        <p>Huddle turns each step into something guests can do from one link on their phone, and gives you one screen to run it from.</p>
       </div>
     </section>
   );
@@ -164,9 +161,9 @@ function Guests() {
     <section id="guests" className={cx(wrap, "flex scroll-mt-6 flex-col gap-14 pt-28 md:pt-[140px]")}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className={h2}>
-          One Sunday,
+          One event,
           <br />
-          on a guest’s phone.
+          from a guest’s phone.
         </h2>
         <Eyebrow>02 · For guests</Eyebrow>
       </div>
@@ -180,8 +177,8 @@ function Seats() {
     <section className={cx(wrap, "grid items-center gap-12 pt-28 md:grid-cols-2 md:gap-24 md:pt-[140px]")}>
       <div className="relative h-[420px] overflow-hidden rounded-[32px] md:h-[560px]">
         <Image
-          src="/brand/aso-ebi.jpg"
-          alt="Three friends in matching aso-ebi on a lawn"
+          src="/brand/friends.jpg"
+          alt="Three friends dressed up for an event"
           fill
           sizes="(min-width: 768px) 45vw, 100vw"
           className="object-cover object-[50%_30%]"
@@ -191,12 +188,12 @@ function Seats() {
       <div className="flex flex-col gap-[26px]">
         <Eyebrow>03 · Seats</Eyebrow>
         <h2 className={h2}>
-          Room for everyone.
+          Set your capacity.
           <br />
-          <span className="text-faint">Until it’s full.</span>
+          <span className="text-faint">We’ll count the seats.</span>
         </h2>
         <p className={cx(lede, "max-w-[460px]")}>
-          Set how many chairs you have. Each guest reserves one from the link and sees how many are left. When it’s full, the page says so, kindly.
+          Set how many seats you have. Guests reserve one from the link and can see how many are left. Once it’s full, new guests see that it’s full.
         </p>
       </div>
     </section>
@@ -210,12 +207,12 @@ function Hosts() {
         <div className="flex flex-col gap-[26px]">
           <Eyebrow className="!text-night-text">04 · For hosts</Eyebrow>
           <h2 className={h2}>
-            The door screen
+            Call numbers
             <br />
-            <span className="text-faint">runs itself.</span>
+            <span className="text-faint">from one screen.</span>
           </h2>
           <p className="max-w-[460px] text-[1.0625rem] leading-relaxed text-[#c9cbc5]">
-            Open Host Live on any laptop or projector. Tap once to call the next number. Every phone in the room moves with you.
+            Open Host Live on a laptop or projector and tap to call the next number. Guests see it on their phones within seconds.
           </p>
           <Link href="/login" className={cx(buttonClass("primary"), "self-start")}>
             Open Host Live
@@ -231,19 +228,19 @@ function Missed() {
   return (
     <section id="missed" className={cx(wrap, "grid scroll-mt-6 items-center gap-12 pt-28 md:grid-cols-2 md:gap-24 md:pt-[140px]")}>
       <div className="flex flex-col gap-[26px]">
-        <Eyebrow>05 · Missed it</Eyebrow>
+        <Eyebrow>05 · Recordings</Eyebrow>
         <h2 className={h2}>
-          For the ones in London,
+          Couldn’t make it?
           <br />
-          <span className="text-faint">in traffic, or on shift.</span>
+          <span className="text-faint">Watch it later.</span>
         </h2>
         <p className={cx(lede, "max-w-[460px]")}>
-          The cousin filming at the back uploads the recording once, with notes or slides if you like. Share it free, behind a payment, or with an
-          access code, on the same link.
+          Upload the recording once, with notes or slides if you have them. Share it for free, for a fee, or with an access code, on the same event
+          link.
         </p>
       </div>
       <div className="relative h-[420px] overflow-hidden rounded-[32px] md:h-[520px]">
-        <Image src="/brand/gele.jpg" alt="A woman in a gold gele smiling" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-[50%_30%]" />
+        <Image src="/brand/portrait.jpg" alt="A smiling woman in a gold head wrap" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-[50%_30%]" />
         <RecordingPlayer />
       </div>
     </section>
@@ -262,8 +259,8 @@ function Pricing() {
           <span className="text-faint">your money.</span>
         </h2>
         <p className={cx(lede, "max-w-[460px]")}>
-          Guests pay in naira through Paystack, and it settles straight to your bank. Huddle keeps 5%, and you see it before anyone pays. Free events
-          stay free.
+          Guests pay in naira through Paystack, and it settles straight to your bank. Huddle keeps 5%, and Paystack takes its usual processing fee. Free
+          events stay free.
         </p>
       </div>
     </section>
@@ -272,18 +269,18 @@ function Pricing() {
 
 function MadeFor() {
   const chips: [string, Parameters<typeof Pill>[0]["tone"], number?][] = [
-    ["Harvest services", "yellow"],
-    ["Owambes", "pink", -4],
-    ["Naming ceremonies", "white"],
-    ["Weddings", "sky"],
-    ["Graduations", "lilac", 3],
-    ["Community days", "coral"],
+    ["Sunday services", "yellow"],
+    ["Conferences", "pink", -4],
+    ["Community meetings", "white"],
+    ["Classes and workshops", "sky"],
+    ["Youth programmes", "lilac", 3],
+    ["Weddings", "coral"],
     ["Clinics and queues", "white"],
   ];
   return (
     <section className={cx(wrap, "flex flex-col items-center gap-12 pt-28 text-center md:pt-[140px]")}>
       <Eyebrow>07 · Made for</Eyebrow>
-      <h2 className={h2}>Wherever chairs get set out.</h2>
+      <h2 className={h2}>Made for churches and communities.</h2>
       <ul className="flex max-w-[980px] flex-wrap justify-center gap-3">
         {chips.map(([label, tone, rot]) => (
           <li key={label}>
@@ -301,7 +298,7 @@ const faqs: [string, string][] = [
   ["Do guests need to download an app?", "No. It’s one link. It opens in WhatsApp’s browser or any phone browser. Guests give a name and email, never a password."],
   [
     "Do you stream the service?",
-    "No. Keep using YouTube Live, Zoom, Meet or simply the room. Huddle adds the seats, numbers, recordings and payment around it.",
+    "No. Keep using YouTube Live, Zoom, Meet, or just meet in person. Huddle adds the seats, numbers, recordings and payment around it.",
   ],
   ["What if someone loses signal on the day?", "Their number stays on the page once it has loaded, and the host’s screen shows every number as it’s called."],
   ["Can guests stay anonymous?", "If you choose. A Number Picker can ask for names, for email only, or for nothing at all."],
@@ -313,7 +310,7 @@ function Questions() {
     <section className={cx(wrap, "grid gap-12 pt-28 md:grid-cols-2 md:gap-24 md:pt-[140px]")}>
       <div className="flex flex-col gap-[26px]">
         <Eyebrow>08 · Questions</Eyebrow>
-        <h2 className={h2}>Asked at the door.</h2>
+        <h2 className={h2}>Common questions.</h2>
       </div>
       <Faq items={faqs} />
     </section>
@@ -326,9 +323,9 @@ function Start() {
       <div className="grid items-center gap-14 rounded-[40px] bg-surface p-[clamp(28px,6vw,96px)] shadow-object md:grid-cols-2">
         <div className="flex flex-col gap-[26px]">
           <h2 className="heading text-[clamp(2.6rem,5vw,4.75rem)] leading-[1.02] tracking-[-0.045em]">
-            Set out the chairs.
+            Ready when you are.
             <br />
-            <span className="text-faint">We’ll do the rest.</span>
+            <span className="text-faint">Set up your first event.</span>
           </h2>
           <p className={cx(lede, "max-w-[420px]")}>Sign in with your email, name your organisation, and share your first link. Free to set up.</p>
           <div className="flex flex-wrap gap-2.5">
@@ -341,7 +338,7 @@ function Start() {
           </div>
         </div>
         <div className="relative h-[300px] overflow-hidden rounded-[28px] md:h-[380px]">
-          <Image src="/brand/canopy.jpg" alt="A white canopy peak against blue sky" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_70%]" />
+          <Image src="/brand/canopy.jpg" alt="The peak of a white event tent against a blue sky" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_70%]" />
         </div>
       </div>
     </section>
@@ -360,7 +357,7 @@ function Footer() {
             For guests
           </a>
           <a href="#missed" className="hover:text-ink">
-            Missed it
+            Recordings
           </a>
           <a href="#pricing" className="hover:text-ink">
             Pricing

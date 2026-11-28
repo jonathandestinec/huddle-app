@@ -15,10 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Seats, numbers and recordings for churches, owambes and community days. One link on the family WhatsApp. No app, no password.";
+  "Seats, numbers and recordings for churches and community events. Share one link. No app to download, no password to remember.";
 
 export const metadata: Metadata = {
-  title: { default: "Huddle: pick a seat, take a number, enjoy the day", template: "%s · Huddle" },
+  title: { default: "Huddle: seats, numbers and recordings for your events", template: "%s · Huddle" },
   description,
   openGraph: { title: "Huddle", description, siteName: "Huddle", type: "website" },
   twitter: { card: "summary_large_image", title: "Huddle", description },

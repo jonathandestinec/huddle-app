@@ -27,12 +27,12 @@ const toneClass: Record<Tone, string> = {
 export const HERO_PILLS: PillDef[] = [
   { label: "Seat reserved", tone: "yellow", left: "-2%", bottom: 56, m: ["-6%", 34] },
   { label: "You’re number 47", tone: "coral", left: "17%", bottom: 84, rotate: -14, m: ["30%", 96] },
-  { label: "Family WhatsApp", tone: "white", left: "15%", bottom: 10 },
-  { label: "Missed it? Watch tonight", tone: "pink", left: "33%", bottom: 30 },
+  { label: "No app needed", tone: "white", left: "15%", bottom: 10 },
+  { label: "Watch it later", tone: "pink", left: "33%", bottom: 30 },
   { label: "One link", tone: "sky", left: "56%", bottom: 70, m: ["50%", 22] },
   { label: "Pay on your phone", tone: "lilac", left: "54%", bottom: 8, rotate: 4 },
   { label: "No password", tone: "white", left: "74%", bottom: 44 },
-  { label: "It’s you", tone: "yellow", left: "87%", bottom: 92, rotate: 12, m: ["80%", 70] },
+  { label: "It’s your turn", tone: "yellow", left: "87%", bottom: 92, rotate: 12, m: ["80%", 70] },
 ];
 
 type Body = { x: number; y: number; vx: number; vy: number; a: number; va: number; held: boolean; live: boolean; home: number };

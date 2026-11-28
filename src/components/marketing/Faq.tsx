@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { cx } from "../styles";
 
-/* Questions asked at the door: tap one to open it. One open at a time. */
+/* Common questions: tap one to open it. One open at a time. */
 
 export function Faq({ items }: { items: [string, string][] }) {
   const [open, setOpen] = useState<number | null>(0);

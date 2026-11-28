@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { playSound } from "@/lib/sound";
 
-/* Host Live, the door screen: tap once, the next number goes up and the queue moves along. */
+/* Host Live: tap once, the next number goes up and the queue moves along. */
 
 const FIRST = 41;
 const PICKED = 59;
@@ -15,7 +15,7 @@ export function DoorScreen() {
   return (
     <div className="flex flex-col gap-6 rounded-[28px] bg-night p-8">
       <div className="flex justify-between text-sm text-night-text">
-        <span>Harvest service</span>
+        <span>Sunday service</span>
         <span className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inset-0 animate-ping rounded-full bg-huddle-yellow opacity-60 motion-reduce:hidden" />

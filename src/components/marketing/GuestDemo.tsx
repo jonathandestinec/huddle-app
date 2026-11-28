@@ -5,7 +5,7 @@ import { cx } from "../styles";
 import { useInView, useReducedMotion } from "./useInView";
 
 /*
- * "One Sunday, on a guest's phone", acted out.
+ * "One event, from a guest's phone", acted out.
  *  1. Seats fill up as people arrive; you can reserve yours before it's full.
  *  2. The host calls numbers; the track fills toward yours.
  *  3. When it reaches 47, the last card lights up: it's you.
@@ -70,7 +70,7 @@ export function GuestDemo() {
                 <span className="font-medium text-ink">Yours is reserved.</span> {left > 0 ? `${left} left.` : "Now it’s full."}
               </>
             ) : full ? (
-              "This one’s full. The page says so, kindly."
+              "This event is full."
             ) : (
               <>
                 <span className="numeral text-ink">{left}</span> {left === 1 ? "seat" : "seats"} left
@@ -98,7 +98,7 @@ export function GuestDemo() {
               }}
               className="shrink-0 rounded-full bg-mist px-4 py-2.5 text-sm font-medium [@media(hover:hover)]:hover:bg-[#e8e8e2]"
             >
-              Next Sunday
+              Start again
             </button>
           )}
         </div>
@@ -161,7 +161,7 @@ export function GuestDemo() {
         {yourTurn && !reduced && <span aria-hidden="true" className="turn-ring pointer-events-none absolute inset-0 rounded-[28px]" />}
         <span className={cx("eyebrow", !yourTurn && "text-slate")}>11:40 · Your turn</span>
         <span className={cx("numeral text-[6.875rem] leading-[0.85] tracking-[-0.04em] transition-colors duration-500", yourTurn ? "text-ink" : "text-line")}>{MINE}</span>
-        <h3 className="heading text-[1.75rem] tracking-[-0.03em]">{yourTurn ? "It’s you. Head on up." : "Keep the page open."}</h3>
+        <h3 className="heading text-[1.75rem] tracking-[-0.03em]">{yourTurn ? "It’s your turn." : "Keep the page open."}</h3>
         {!yourTurn && <p className="text-[0.95rem] text-slate">It lights up the moment your number is called.</p>}
       </article>
     </div>
