@@ -1,5 +1,5 @@
-import { Button, Text } from "@react-email/components";
-import { EmailLayout, buttonStyle, colors } from "./Layout";
+import { Section, Text } from "@react-email/components";
+import { Details, EmailLayout, Headline, P, PillButton, colors, fonts, text } from "./Layout";
 
 export function AccessEmail({
   kind,
@@ -22,22 +22,49 @@ export function AccessEmail({
   amount?: string | null;
   url: string;
 }) {
+  const first = name.split(" ")[0];
+  const hasNumber = number != null;
+  const preview = hasNumber ? `Your number is ${number} for ${eventTitle}.` : kind === "receipt" ? `Paid. You’re in for ${eventTitle}.` : `You’re in for ${eventTitle}.`;
+
   return (
-    <EmailLayout preview={number != null ? `Your number is #${number}` : `You're in for ${eventTitle}`}>
-      <Text style={{ fontSize: 18, fontWeight: 600, marginTop: 0 }}>Hi {name.split(" ")[0]} 👋</Text>
-      <Text>
-        You&apos;re in for <strong>{eventTitle}</strong> with {orgName} — {when}.
-      </Text>
-      {number != null && (
-        <Text style={{ fontSize: 44, fontFamily: "Georgia, serif", margin: "8px 0" }}>#{number}</Text>
+    <EmailLayout preview={preview} eyebrow={kind === "receipt" ? "Receipt" : "You’re in"} reason={`You’re getting this because you joined ${eventTitle} with ${orgName} on Huddle.`}>
+      {hasNumber ? (
+        <Headline eyebrow={orgName} soft="Keep this handy.">
+          Your number is {number}, {first}.
+        </Headline>
+      ) : (
+        <Headline eyebrow={orgName} soft={kind === "receipt" ? "Payment received." : "See you there."}>
+          You’re in, {first}.
+        </Headline>
       )}
-      <Text style={{ color: colors.slate }}>
-        {functionLabel}
-        {kind === "receipt" && amount ? ` · Paid ${amount}` : ""}
-      </Text>
-      <Button href={url} style={buttonStyle}>
+      <P>
+        <strong style={{ color: colors.ink, fontWeight: 500 }}>{eventTitle}</strong> · {when}
+      </P>
+
+      {hasNumber && (
+        <Section style={{ marginTop: 26, backgroundColor: colors.ink, borderRadius: 20, padding: "24px 26px" }}>
+          <Text style={{ ...text.eyebrow, color: "#A6A198" }}>Your number · {functionLabel}</Text>
+          <Text style={{ margin: "6px 0 0", fontFamily: fonts.mono, fontSize: 104, lineHeight: "100px", fontWeight: 400, letterSpacing: "-0.03em", color: colors.onInk }}>
+            {number}
+          </Text>
+          <Text style={{ ...text.small, color: "#A6A198", marginTop: 12 }}>Open the event page on the day. It lights up the moment your number is called.</Text>
+        </Section>
+      )}
+
+      <Details
+        rows={[
+          ["Event", eventTitle],
+          ["When", when],
+          ["Host", orgName],
+          [hasNumber ? "Function" : "You have", functionLabel],
+          ...(kind === "receipt" && amount ? ([["Paid", amount]] as [string, string][]) : []),
+        ]}
+      />
+      {kind === "receipt" && amount && <Text style={{ ...text.small, marginTop: 8 }}>Paid through Paystack, straight to {orgName}.</Text>}
+
+      <PillButton href={url} tone={hasNumber ? "ink" : "yellow"}>
         Open the event
-      </Button>
+      </PillButton>
     </EmailLayout>
   );
 }

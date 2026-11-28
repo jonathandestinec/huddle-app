@@ -1,32 +1,132 @@
 @import "tailwindcss";
 
+/*
+ * Huddle: editorial, dark-first, with a light twin.
+ * Near-black ground and warm off-white type (or the reverse in light), one warm red accent used small,
+ * and a soft warm tint for "yours / selected". Newsreader for headlines and big numbers, Geist for everything else.
+ * Every colour is a variable, so the whole app follows the device (or a saved choice on <html data-theme>).
+ */
+:root {
+  --bg: #f4f1ec;
+  --surface: #fbfaf7;
+  --mist: #ebe7e0;
+  --line-solid: #e0dbd3;
+  --fg: #151413;
+  --muted: #6b6761;
+  --faint: #9a958e;
+  --accent: #d9472b;
+  --signal: #f2cdbf;
+  --signal-deep: #e9b6a4;
+  --signal-soft: #f7e0d7;
+  --footer: #e8e4dc;
+  --glass: rgb(244 241 236 / 0.62);
+  --scrim: rgb(21 20 19 / 0.35);
+  --sh-object: 0 18px 44px -20px rgb(21 20 19 / 0.18);
+  --sh-lift: 0 2px 4px rgb(21 20 19 / 0.05), 0 18px 40px -18px rgb(21 20 19 / 0.25);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0d0c;
+    --surface: #171614;
+    --mist: #22211e;
+    --line-solid: #2b2a27;
+    --fg: #f3efe8;
+    --muted: #9b968e;
+    --faint: #6f6b64;
+    --accent: #e8593c;
+    --signal: #4c241b;
+    --signal-deep: #5f2d21;
+    --signal-soft: #391b15;
+    --footer: #060505;
+    --glass: rgb(26 25 23 / 0.55);
+    --scrim: rgb(0 0 0 / 0.55);
+    --sh-object: 0 0 0 1px rgb(243 239 232 / 0.06);
+    --sh-lift: 0 0 0 1px rgb(243 239 232 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0d0c;
+  --surface: #171614;
+  --mist: #22211e;
+  --line-solid: #2b2a27;
+  --fg: #f3efe8;
+  --muted: #9b968e;
+  --faint: #6f6b64;
+  --accent: #e8593c;
+  --signal: #4c241b;
+  --signal-deep: #5f2d21;
+  --signal-soft: #391b15;
+  --footer: #060505;
+  --glass: rgb(26 25 23 / 0.55);
+  --scrim: rgb(0 0 0 / 0.55);
+  --sh-object: 0 0 0 1px rgb(243 239 232 / 0.06);
+  --sh-lift: 0 0 0 1px rgb(243 239 232 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
 @theme {
-  --color-huddle-yellow: #fef16c;
-  /* Brand black from the Figma. Used sparingly in the app: text, selected states, one dark feature card. */
-  --color-ink: #1a1a1a;
-  --color-paper: #ffffff;
-  --color-surface: #ffffff;
-  /* Warm grey that sits with the paper (the old cool slate clashed). */
-  --color-slate: #5f5a68;
-  /* One tone step below paper, for tracks, selected rows and quiet fields. */
-  --color-mist: #efede7;
-  /* A slightly deeper yellow for edges and hover on yellow things. */
-  --color-huddle-yellow-deep: #f7e544;
-  --color-huddle-purple: #7160ee;
-  --color-huddle-coral: #ed6a5b;
-  --color-huddle-lilac: #ebd2f9;
-  --color-huddle-sky: #bee1e3;
-  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  /* Only for things that truly float (sheets, the sticky save bar). Resting surfaces use a tone step. */
-  --shadow-lift: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(26 26 26 / 0.2);
+  /* "Yours / selected / waiting": a soft warm tint (kept under the old name so every screen follows). */
+  --color-huddle-yellow: var(--signal);
+  --color-huddle-yellow-deep: var(--signal-deep);
+  --color-huddle-yellow-soft: var(--signal-soft);
+  /* The one warm red, used small: live dots, arrows, link hovers. */
+  --color-accent: var(--accent);
+
+  --color-ink: var(--fg);
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-mist: var(--mist);
+  --color-line: var(--line-solid);
+  --color-slate: var(--muted);
+  --color-faint: var(--faint);
+  /* Always-dark objects (Host Live door screen), the same in both themes. */
+  --color-night: #141312;
+  --color-night-raised: #24221f;
+  --color-night-text: #a6a198;
+  --color-on-night: #f3efe8;
+  --color-danger: #c0503e;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-object: var(--sh-object);
+  --shadow-lift: var(--sh-lift);
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Headlines: Newsreader, regular weight, gently tight. One per block. */
+@utility heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Small labels: tiny caps with open tracking. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* Numbers that matter (your number, now calling, stats): Newsreader with even-width figures. */
+@utility numeral {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 html {
-  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
   /* 17px base: easier reading for everyone. */
@@ -37,7 +137,12 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.005em;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
 }
 
 /* Inputs under 16px make iOS zoom the page. */
@@ -68,7 +173,7 @@ button {
   }
 }
 
-/* The landing hero enters once on load — the only load animation on the site. */
+/* The homepage hero enters once on load: the only load animation on the site. */
 @keyframes hero-in {
   from {
     opacity: 0;
@@ -81,20 +186,38 @@ button {
 .hero-enter > :nth-child(2) { animation-delay: 60ms; }
 .hero-enter > :nth-child(3) { animation-delay: 120ms; }
 .hero-enter > :nth-child(4) { animation-delay: 180ms; }
-.hero-enter > :nth-child(5) { animation-delay: 240ms; }
 
-/* Scroll reveal (no longer used for sections). */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 600ms var(--ease-out),
-    transform 600ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
+
+/* "It's you": a ring that pulses out from the card once it lights up. */
+@keyframes turn-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 26px color-mix(in oklab, var(--accent) 0%, transparent); }
 }
-.reveal[data-in="true"] {
-  opacity: 1;
-  transform: none;
+.turn-ring {
+  animation: turn-ring 1.4s var(--ease-out) 3;
+}
+
+/* The recording's scrub bar. */
+.recording-range {
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-huddle-yellow) var(--pct, 0%), rgb(255 255 255 / 0.22) var(--pct, 0%));
+  cursor: pointer;
+}
+.recording-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-huddle-yellow);
+}
+.recording-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-huddle-yellow);
 }
 
 /* Hover lift only where hover is real (not on touch). */
@@ -109,12 +232,11 @@ button {
 
 /* Reduced motion: keep fades that aid comprehension, drop movement. */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transform: none;
-    transition: opacity 300ms ease;
-  }
   .hero-enter > * {
     animation-name: fade-in;
+  }
+  .turn-ring {
+    animation: none;
   }
   [class*="animate-[sheet-in"] {
     animation-name: fade-in !important;
@@ -129,40 +251,44 @@ button {
   }
 }
 
-/*
- * Landing page fitting (no script, so nothing changes between server and client render).
- * .landing-fit scales the 1280px desktop composition down to fit 1024-1279px screens;
- * .landing-tile scales the 551px illustration tiles to fit phones and tablets.
- * Each step uses the zoom for its narrowest width, so content never overflows.
+/* ───────────────────────── Framer-landing test ─────────────────────────
+ * Dark-first editorial: near-black ground, warm off-white type, one warm red accent.
+ * Light twin for light devices. A saved choice (data-theme) beats the device setting.
  */
-@media (min-width: 1024px) and (max-width: 1039px) { .landing-fit { zoom: 0.7867; } }
-@media (min-width: 1040px) and (max-width: 1055px) { .landing-fit { zoom: 0.7992; } }
-@media (min-width: 1056px) and (max-width: 1071px) { .landing-fit { zoom: 0.8117; } }
-@media (min-width: 1072px) and (max-width: 1087px) { .landing-fit { zoom: 0.8242; } }
-@media (min-width: 1088px) and (max-width: 1103px) { .landing-fit { zoom: 0.8367; } }
-@media (min-width: 1104px) and (max-width: 1119px) { .landing-fit { zoom: 0.8492; } }
-@media (min-width: 1120px) and (max-width: 1135px) { .landing-fit { zoom: 0.8617; } }
-@media (min-width: 1136px) and (max-width: 1151px) { .landing-fit { zoom: 0.8742; } }
-@media (min-width: 1152px) and (max-width: 1167px) { .landing-fit { zoom: 0.8867; } }
-@media (min-width: 1168px) and (max-width: 1183px) { .landing-fit { zoom: 0.8992; } }
-@media (min-width: 1184px) and (max-width: 1199px) { .landing-fit { zoom: 0.9117; } }
-@media (min-width: 1200px) and (max-width: 1215px) { .landing-fit { zoom: 0.9242; } }
-@media (min-width: 1216px) and (max-width: 1231px) { .landing-fit { zoom: 0.9367; } }
-@media (min-width: 1232px) and (max-width: 1247px) { .landing-fit { zoom: 0.9492; } }
-@media (min-width: 1248px) and (max-width: 1263px) { .landing-fit { zoom: 0.9617; } }
-@media (min-width: 1264px) and (max-width: 1279px) { .landing-fit { zoom: 0.9742; } }
-@media (min-width: 320px) and (max-width: 339px) { .landing-tile { zoom: 0.5082; } }
-@media (min-width: 340px) and (max-width: 359px) { .landing-tile { zoom: 0.5445; } }
-@media (min-width: 360px) and (max-width: 379px) { .landing-tile { zoom: 0.5808; } }
-@media (min-width: 380px) and (max-width: 399px) { .landing-tile { zoom: 0.6171; } }
-@media (min-width: 400px) and (max-width: 419px) { .landing-tile { zoom: 0.6534; } }
-@media (min-width: 420px) and (max-width: 439px) { .landing-tile { zoom: 0.6897; } }
-@media (min-width: 440px) and (max-width: 459px) { .landing-tile { zoom: 0.7260; } }
-@media (min-width: 460px) and (max-width: 479px) { .landing-tile { zoom: 0.7623; } }
-@media (min-width: 480px) and (max-width: 499px) { .landing-tile { zoom: 0.7985; } }
-@media (min-width: 500px) and (max-width: 519px) { .landing-tile { zoom: 0.8348; } }
-@media (min-width: 520px) and (max-width: 539px) { .landing-tile { zoom: 0.8711; } }
-@media (min-width: 540px) and (max-width: 559px) { .landing-tile { zoom: 0.9074; } }
-@media (min-width: 560px) and (max-width: 579px) { .landing-tile { zoom: 0.9437; } }
-@media (min-width: 580px) and (max-width: 599px) { .landing-tile { zoom: 0.9800; } }
-@media (max-width: 319px) { .landing-tile { zoom: 0.5; } }
+.fl {
+  --fl-bg: var(--bg);
+  --fl-raised: var(--mist);
+  --fl-fg: var(--fg);
+  --fl-muted: var(--muted);
+  --fl-line: color-mix(in oklab, var(--fg) 10%, transparent);
+  --fl-glass: var(--glass);
+  --fl-pill-bg: var(--fg);
+  --fl-pill-fg: var(--bg);
+  --fl-accent: var(--accent);
+  --fl-scrim: var(--scrim);
+  background: var(--fl-bg);
+  color: var(--fl-fg);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+.fl-serif {
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+/* Endless photo strip: constant linear speed, pauses under the pointer. */
+@keyframes fl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.fl-marquee {
+  animation: fl-marquee var(--fl-marquee-dur, 60s) linear infinite;
+}
+.fl-marquee-wrap:hover .fl-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-marquee {
+    animation-duration: 240s;
+  }
+}
