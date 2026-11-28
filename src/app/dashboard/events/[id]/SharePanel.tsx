@@ -39,20 +39,15 @@ export function SharePanel({
       {status === "ended" && (
         <Card className="bg-huddle-yellow/20">
           <h2 className="heading text-3xl">Run it again</h2>
-          <p className="mt-1 text-slate">
-            Make a copy with the same details, cover, links and everything people get. It starts as a draft, so you can set the new date
-            before anyone sees it. Nobody&apos;s RSVPs or numbers come along.
-          </p>
+          <p className="mt-1 text-slate">Copy everything except who joined.</p>
           <DuplicateEventButton eventId={eventId} label="Duplicate this event" variant="primary" size="lg" className="mt-5" />
         </Card>
       )}
       {status === "draft" ? (
         <Card className="text-center">
-          <h2 className="heading text-3xl">Ready to open it up?</h2>
-          <p className="mx-auto mt-2 max-w-md text-slate">
-            Right now only you can see this event. Publish it to get a link you can share on WhatsApp, Instagram or in church announcements.
-          </p>
-          {!hasFunctions && <p className="mt-3 text-sm font-medium text-amber-800">Tip: you haven&apos;t added anything for people yet (step 2).</p>}
+          <h2 className="heading text-3xl">Ready to publish?</h2>
+          <p className="mx-auto mt-2 max-w-md text-slate">Only you can see it right now.</p>
+          {!hasFunctions && <p className="mt-3 text-sm font-medium text-[#8a5a00]">Add something for people first (step 2).</p>}
           <Button
             size="lg"
             className="mt-6 w-full sm:w-auto"
@@ -71,10 +66,9 @@ export function SharePanel({
       ) : (
         <Card>
           <h2 className="heading text-3xl">{status === "ended" ? "This event has ended" : "Your event is live"}</h2>
-          <p className="mt-1 text-slate">Share this link — anyone with it can join.</p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input readOnly value={publicUrl} onFocus={(e) => e.currentTarget.select()} className="min-h-12 flex-1 rounded-2xl bg-mist px-4 text-[0.95rem] text-ink outline-none focus:ring-4 focus:ring-huddle-yellow/50" aria-label="Event link" />
-            <Button onClick={copy}>{copied ? "Copied ✓" : "Copy link"}</Button>
+            <Button onClick={copy}>{copied ? "Copied" : "Copy link"}</Button>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <a
@@ -96,7 +90,7 @@ export function SharePanel({
         <Link href={`/dashboard/events/${eventId}/live`} className="flex items-center gap-4 rounded-[28px] bg-ink p-6 text-paper transition-[transform,background-color] duration-300 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-ink/90">
           <span>
             <span className="block heading text-2xl">Host it live</span>
-            <span className="text-night-text">Open on the laptop or projector and call numbers out.</span>
+            <span className="text-night-text">Call numbers on a laptop or projector.</span>
           </span>
           <span className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-lg text-ink" aria-hidden>
             →
