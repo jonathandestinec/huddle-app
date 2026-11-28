@@ -72,7 +72,7 @@ export function AttendeeShell({
         : "Free";
 
   return (
-    <section className="rounded-[28px] border border-ink/[0.12] bg-surface p-5">
+    <section className="rounded-[28px] bg-surface shadow-object p-5">
       <header className="flex items-center gap-3">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-huddle-yellow/60 text-2xl" aria-hidden>
           {fn.emoji}
@@ -111,7 +111,7 @@ export function AttendeeShell({
           </div>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 font-medium text-red-800">
+          <p role="alert" className="mt-3 rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-[#8f3328]">
             {error}
           </p>
         )}

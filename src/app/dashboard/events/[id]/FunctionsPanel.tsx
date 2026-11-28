@@ -18,7 +18,7 @@ export function FunctionsPanel({
   const attached = new Map(functions.map((f) => [f.type, f]));
   return (
     <section>
-      <h2 className="font-serif text-3xl">
+      <h2 className="heading text-3xl">
         Pick what your event needs
       </h2>
       <p className="mt-2 text-slate">Tap one to add it. You can change or remove it any time before people start using it.</p>
