@@ -69,9 +69,7 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
             {sent ? (
               <div className="text-center">
                 <p className="heading text-3xl">Welcome back</p>
-                <p className="mt-2 text-slate">
-                  We&apos;ve seen {email} before, so we emailed you a link to continue. Tap it and you&apos;ll come right back here.
-                </p>
+                <p className="mt-2 text-slate">We emailed {email} a link. Tap it to carry on.</p>
                 <Button variant="secondary" className="mt-6" onClick={() => close(false)}>
                   Close
                 </Button>
@@ -81,7 +79,7 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
                 <div>
                   <p className="heading text-3xl">Who&apos;s joining?</p>
                   <p className="text-sm text-slate">
-                    {emailOnly ? "Just your email — no password. The host never sees it or who picked which number." : "Just your name and email — no password."}
+                    {emailOnly ? "Just your email. The host won’t see it." : "No password needed."}
                   </p>
                 </div>
                 {!emailOnly && (
@@ -89,7 +87,7 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
                     <Input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
                   </Field>
                 )}
-                <Field label="Email" hint={emailOnly ? "Used for your receipt and payment only." : undefined} error={error}>
+                <Field label="Email" error={error}>
                   <Input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </Field>
                 <Button type="submit" disabled={pending} className="w-full">

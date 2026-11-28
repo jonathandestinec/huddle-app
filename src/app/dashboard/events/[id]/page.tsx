@@ -51,7 +51,7 @@ export default async function EventEditorPage({ params, searchParams }: PageProp
 
       {copied && (
         <p role="status" className="rounded-2xl bg-huddle-yellow/30 px-4 py-3 font-medium">
-          This is your copy. Check the date and details, then publish it when you&apos;re ready.
+          This is a copy. Check the date, then publish.
         </p>
       )}
 

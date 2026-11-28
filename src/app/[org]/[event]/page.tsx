@@ -39,7 +39,7 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {logo && <img src={logo} alt="" className="h-8 w-8 rounded-full object-cover" />}
         <span className="font-semibold text-ink">{org.name}</span>
-        {event.status === "draft" && <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-paper">Draft — only you can see this</span>}
+        {event.status === "draft" && <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-paper">Draft</span>}
         {event.status === "ended" && <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-bold">Ended</span>}
         <SoundToggle className="ml-auto" />
       </div>
@@ -65,7 +65,7 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
             rel="noopener noreferrer"
             className="mx-auto flex min-h-14 max-w-xl items-center justify-center gap-2 rounded-[14px] bg-ink px-6 font-bold text-paper sm:inline-flex sm:max-w-none"
           >
-            Join the meeting online ↗
+            Join online ↗
           </a>
         </div>
       )}
