@@ -31,7 +31,7 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
           // eslint-disable-next-line @next/next/no-img-element
           <img src={cover} alt="" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center px-6 text-center font-serif text-5xl italic">{org.name}</div>
+          <div className="flex h-full items-center justify-center px-6 text-center heading text-5xl">{org.name}</div>
         )}
       </div>
       <div className="mt-5 flex items-center gap-2 text-[0.95rem] text-slate">
@@ -42,7 +42,7 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
         {event.status === "ended" && <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-bold">Ended</span>}
         <SoundToggle className="ml-auto" />
       </div>
-      <h1 className="mt-3 font-serif text-[2.9rem] leading-[1.02]">{event.title}</h1>
+      <h1 className="mt-3 heading text-[2.9rem] leading-[1.02]">{event.title}</h1>
       <dl className="mt-4 space-y-2 text-[1.05rem]">
         <div className="flex gap-3">
           <dt aria-label="When">🗓️</dt>

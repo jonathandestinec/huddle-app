@@ -27,7 +27,7 @@ export function StoreCard({
   const mode = initial.type === "number_picker" ? pickerMode(initial.config) : null;
 
   return (
-    <div className={cx("rounded-[28px] border transition-colors duration-300", added ? "border-ink/80 bg-huddle-yellow/20" : "border-ink/[0.12] bg-surface")}>
+    <div className={cx("rounded-[28px] border transition-colors duration-300", added ? "border-ink/80 bg-huddle-yellow/20" : "border-transparent bg-surface shadow-object")}>
       <button
         type="button"
         aria-expanded={open}
@@ -39,7 +39,7 @@ export function StoreCard({
           <span className="flex flex-wrap items-center gap-2 text-[1.05rem] font-semibold">
             {label}
             {added && (
-              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">
+              <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-paper">
                 ✓ Added · {gateBadge[initial.gate]}
                 {mode === "anonymous" ? " · Anonymous" : mode === "private" ? " · Email only" : ""}
               </span>

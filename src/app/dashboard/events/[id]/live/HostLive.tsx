@@ -39,9 +39,12 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
   };
 
   const banner = (big: boolean) => (
-    <div className={cx("rounded-[28px] text-center text-ink", big ? "bg-surface p-10" : "border border-ink/[0.12] bg-surface p-8")} aria-live="polite">
-      <p className="text-[0.95rem] font-medium text-ink/60">Now calling</p>
-      <p key={state.called ?? "none"} className="animate-[sheet-in_300ms_var(--ease-drawer)] font-serif text-[clamp(5rem,18vw,14rem)] leading-none tabular-nums">
+    <div className={cx("rounded-[28px] text-center", big ? "bg-night p-10 text-paper" : "bg-surface p-8 text-ink shadow-object")} aria-live="polite">
+      <p className={cx("eyebrow", big ? "text-night-text" : "text-slate")}>Now calling</p>
+      <p
+        key={state.called ?? "none"}
+        className={cx("numeral animate-[sheet-in_300ms_var(--ease-drawer)] leading-none tracking-[-0.04em]", big ? "text-[clamp(6rem,24vw,18rem)] text-huddle-yellow" : "text-[clamp(5rem,18vw,14rem)]")}
+      >
         {state.called ?? "—"}
       </p>
       {calledEntry?.name && !big && <p className="mt-2 text-lg text-ink/70">{calledEntry.name}</p>}
@@ -50,14 +53,17 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
 
   if (present) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-huddle-yellow p-8">
-        <p className="font-serif text-4xl">{title}</p>
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-ink p-8 text-paper">
+        <p className="flex items-center gap-3 text-xl text-night-text">
+          <span className="h-2.5 w-2.5 rounded-full bg-huddle-yellow" />
+          {title} · Live
+        </p>
         <div className="w-full max-w-4xl">{banner(true)}</div>
         <div className="flex gap-3">
-          <Button variant="dark" size="lg" onClick={callNext} disabled={pending || waiting === 0}>
+          <Button size="lg" onClick={callNext} disabled={pending || waiting === 0}>
             Call next number
           </Button>
-          <Button variant="secondary" size="lg" onClick={() => setPresent(false)}>
+          <Button variant="secondary" size="lg" className="!bg-night-raised !text-paper !ring-0" onClick={() => setPresent(false)}>
             Exit full screen
           </Button>
         </div>
@@ -71,7 +77,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
         <Link href={`/dashboard/events/${eventId}?step=share`} className="inline-flex min-h-12 items-center font-semibold text-slate">
           ← Back to event
         </Link>
-        <h1 className="font-serif text-[2.4rem] leading-none sm:text-5xl">{title}</h1>
+        <h1 className="heading text-[2.4rem] leading-none sm:text-5xl">{title}</h1>
         <p className="mt-2 text-slate">
           {picked.length} {picked.length === 1 ? "person has" : "people have"} picked a number
           {state.anonymous ? " (anonymous)" : state.hideIdentity ? " (names hidden)" : ""} · {waiting} still waiting
@@ -94,7 +100,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
         </Button>
       </div>
 
-      {error && <p role="alert" className="rounded-2xl bg-[#b4483c]/[0.08] px-4 py-3 font-medium text-[#8f3328]">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-[#8f3328]">{error}</p>}
       {info && <p className="rounded-2xl bg-mist px-4 py-3 font-medium text-ink">{info}</p>}
 
       <section>
@@ -115,11 +121,11 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
                 title={c?.name ? `${c.name}${c.email ? ` · ${c.email}` : ""}` : undefined}
                 aria-label={`Number ${n}${c ? (c.name ? `, ${c.name}` : ", picked") : ", free"}`}
                 className={cx(
-                  "flex min-h-14 flex-col items-center justify-center rounded-xl p-1 font-semibold tabular-nums transition-transform duration-150 active:scale-95",
+                  "numeral flex min-h-14 flex-col items-center justify-center rounded-xl p-1 !tracking-normal transition-transform duration-150 active:scale-95",
                   !c && "bg-mist/70 text-ink/45",
                   c?.status === "held" && "bg-mist text-ink/40",
                   c?.status === "confirmed" && !isCalled && (c.calledAt ? "bg-huddle-yellow/45" : "bg-huddle-yellow"),
-                  isCalled && "bg-ink/85 text-paper",
+                  isCalled && "bg-ink text-huddle-yellow",
                 )}
               >
                 {n}

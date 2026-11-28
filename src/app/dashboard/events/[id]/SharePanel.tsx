@@ -38,7 +38,7 @@ export function SharePanel({
     <div className="space-y-5">
       {status === "ended" && (
         <Card className="bg-huddle-yellow/20">
-          <h2 className="font-serif text-3xl">Run it again</h2>
+          <h2 className="heading text-3xl">Run it again</h2>
           <p className="mt-1 text-slate">
             Make a copy with the same details, cover, links and everything people get. It starts as a draft, so you can set the new date
             before anyone sees it. Nobody&apos;s RSVPs or numbers come along.
@@ -48,7 +48,7 @@ export function SharePanel({
       )}
       {status === "draft" ? (
         <Card className="text-center">
-          <h2 className="font-serif text-3xl">Ready to open it up?</h2>
+          <h2 className="heading text-3xl">Ready to open it up?</h2>
           <p className="mx-auto mt-2 max-w-md text-slate">
             Right now only you can see this event. Publish it to get a link you can share on WhatsApp, Instagram or in church announcements.
           </p>
@@ -70,7 +70,7 @@ export function SharePanel({
         </Card>
       ) : (
         <Card>
-          <h2 className="font-serif text-3xl">{status === "ended" ? "This event has ended" : "Your event is live 🎉"}</h2>
+          <h2 className="heading text-3xl">{status === "ended" ? "This event has ended" : "Your event is live"}</h2>
           <p className="mt-1 text-slate">Share this link — anyone with it can join.</p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input readOnly value={publicUrl} onFocus={(e) => e.currentTarget.select()} className="min-h-12 flex-1 rounded-2xl bg-mist px-4 text-[0.95rem] text-ink outline-none focus:ring-4 focus:ring-huddle-yellow/50" aria-label="Event link" />
@@ -93,10 +93,10 @@ export function SharePanel({
       )}
 
       {status === "published" && hasPicker && (
-        <Link href={`/dashboard/events/${eventId}/live`} className="flex items-center gap-4 rounded-[28px] bg-ink p-6 text-white transition-[transform,background-color] duration-300 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-ink/90">
+        <Link href={`/dashboard/events/${eventId}/live`} className="flex items-center gap-4 rounded-[28px] bg-ink p-6 text-paper transition-[transform,background-color] duration-300 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-ink/90">
           <span>
-            <span className="block font-serif text-2xl">Host it live</span>
-            <span className="text-white/65">Open on the laptop or projector and call numbers out.</span>
+            <span className="block heading text-2xl">Host it live</span>
+            <span className="text-night-text">Open on the laptop or projector and call numbers out.</span>
           </span>
           <span className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-lg text-ink" aria-hidden>
             →
@@ -110,9 +110,9 @@ export function SharePanel({
           ["Numbers picked", String(overview.numbersTaken)],
           ["Earned", formatNaira(overview.revenueKobo)],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-3xl border border-ink/[0.12] bg-surface p-4 sm:p-5">
+          <div key={label} className="rounded-3xl bg-surface shadow-object p-4 sm:p-5">
             <p className="text-sm font-medium text-slate">{label}</p>
-            <p className="mt-1 font-serif text-3xl tabular-nums">{value}</p>
+            <p className="numeral mt-1 text-3xl">{value}</p>
           </div>
         ))}
       </div>

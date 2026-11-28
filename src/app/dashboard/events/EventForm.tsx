@@ -57,7 +57,7 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
   return (
     <form onSubmit={submit} className="space-y-5">
       <Card className="space-y-5">
-        <h2 className="font-serif text-2xl">The basics</h2>
+        <h2 className="heading text-2xl">The basics</h2>
         <Field label="What's it called?">
           <Input required value={v.title} onChange={set("title")} placeholder="Sunday Service" />
         </Field>
@@ -75,7 +75,7 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
       </Card>
 
       <Card className="space-y-5">
-        <h2 className="font-serif text-2xl">Where</h2>
+        <h2 className="heading text-2xl">Where</h2>
         <Field label="Venue" hint="Optional — leave empty for online-only events.">
           <Input value={v.venue} onChange={set("venue")} placeholder="Main auditorium, Ikeja" />
         </Field>
@@ -88,7 +88,7 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
       </Card>
 
       {error && (
-        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 font-medium text-red-800">
+        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-[#8f3328]">
           {error}
         </p>
       )}

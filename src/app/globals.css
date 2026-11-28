@@ -1,28 +1,78 @@
 @import "tailwindcss";
 
+/*
+ * Huddle v4: "playful objects".
+ * One signal (yellow), a warm grey ground, white objects, ink, and four pastels that live only on pills and objects.
+ * Host Grotesk for everything you read; Geist Mono for seats, numbers, times and pills.
+ */
 @theme {
+  /* Signal: "now" or "yours". The button, the live dot, a reserved seat, your turn. */
   --color-huddle-yellow: #fef16c;
-  /* Brand black from the Figma. Used sparingly in the app: text, selected states, one dark feature card. */
-  --color-ink: #1a1a1a;
-  --color-paper: #ffffff;
+  --color-huddle-yellow-deep: #f2db2b;
+  --color-huddle-yellow-soft: #fff6b0;
+
+  --color-ink: #141414;
+  /* Page ground. White objects sit on it. */
+  --color-paper: #f6f6f3;
+  /* Objects: cards, fields, the nav pill. */
   --color-surface: #ffffff;
-  /* Warm grey that sits with the paper (the old cool slate clashed). */
-  --color-slate: #5f5a68;
-  /* One tone step below paper, for tracks, selected rows and quiet fields. */
-  --color-mist: #efede7;
-  /* A slightly deeper yellow for edges and hover on yellow things. */
-  --color-huddle-yellow-deep: #f7e544;
-  --color-huddle-purple: #7160ee;
-  --color-huddle-coral: #ed6a5b;
-  --color-huddle-lilac: #ebd2f9;
-  --color-huddle-sky: #bee1e3;
-  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  /* Only for things that truly float (sheets, the sticky save bar). Resting surfaces use a tone step. */
-  --shadow-lift: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(26 26 26 / 0.2);
+  /* One step below surface: tracks, quiet buttons, empty seats. */
+  --color-mist: #f1f1ec;
+  /* Hairlines and object outlines. */
+  --color-line: #e6e6e1;
+  /* Secondary text (5.9:1 on ground). */
+  --color-slate: #5f625f;
+  /* The softened second line of a headline. Large text only (24px+). */
+  --color-faint: #8a8d8a;
+  /* Dark objects (Host Live, the door screen). */
+  --color-night: #1e1f21;
+  --color-night-raised: #2a2b2d;
+  --color-night-text: #a9aba6;
+  --color-danger: #b4483c;
+
+  /* Pastels: pills and objects only, never behind a headline. */
+  --color-huddle-coral: #ff8a5b;
+  --color-huddle-pink: #f7c6e8;
+  --color-huddle-sky: #b8ddfb;
+  --color-huddle-lilac: #cdbbfa;
+
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* A held object resting on the ground. */
+  --shadow-object: 0 20px 50px rgb(20 20 20 / 0.06);
+  /* Things that truly float over the page: the sticky save bar, sheets, menus. */
+  --shadow-lift: 0 2px 4px rgb(20 20 20 / 0.04), 0 18px 40px -18px rgb(20 20 20 / 0.22);
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Headlines: Host Grotesk medium, tight tracking. One per block. */
+@utility heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+/* Small mono labels: caps, open tracking. Seats, times, section numbers. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* Mono numerals for numbers that matter (your number, now calling, stats). */
+@utility numeral {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 html {
@@ -37,7 +87,11 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: 0.005em;
+}
+
+::selection {
+  background: var(--color-huddle-yellow);
+  color: var(--color-ink);
 }
 
 /* Inputs under 16px make iOS zoom the page. */
@@ -68,7 +122,7 @@ button {
   }
 }
 
-/* The landing hero enters once on load — the only load animation on the site. */
+/* The homepage hero enters once on load: the only load animation on the site. */
 @keyframes hero-in {
   from {
     opacity: 0;
@@ -81,20 +135,17 @@ button {
 .hero-enter > :nth-child(2) { animation-delay: 60ms; }
 .hero-enter > :nth-child(3) { animation-delay: 120ms; }
 .hero-enter > :nth-child(4) { animation-delay: 180ms; }
-.hero-enter > :nth-child(5) { animation-delay: 240ms; }
 
-/* Scroll reveal (no longer used for sections). */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 600ms var(--ease-out),
-    transform 600ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
+/* The hero's scattered pills drop in after the headline, each a beat apart. */
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
 }
-.reveal[data-in="true"] {
-  opacity: 1;
-  transform: none;
+.pill-drop > * {
+  animation: pill-in 650ms var(--ease-out) both;
+  animation-delay: calc(320ms + var(--i, 0) * 55ms);
 }
 
 /* Hover lift only where hover is real (not on touch). */
@@ -109,11 +160,8 @@ button {
 
 /* Reduced motion: keep fades that aid comprehension, drop movement. */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transform: none;
-    transition: opacity 300ms ease;
-  }
-  .hero-enter > * {
+  .hero-enter > *,
+  .pill-drop > * {
     animation-name: fade-in;
   }
   [class*="animate-[sheet-in"] {
@@ -128,41 +176,3 @@ button {
     scroll-behavior: auto !important;
   }
 }
-
-/*
- * Landing page fitting (no script, so nothing changes between server and client render).
- * .landing-fit scales the 1280px desktop composition down to fit 1024-1279px screens;
- * .landing-tile scales the 551px illustration tiles to fit phones and tablets.
- * Each step uses the zoom for its narrowest width, so content never overflows.
- */
-@media (min-width: 1024px) and (max-width: 1039px) { .landing-fit { zoom: 0.7867; } }
-@media (min-width: 1040px) and (max-width: 1055px) { .landing-fit { zoom: 0.7992; } }
-@media (min-width: 1056px) and (max-width: 1071px) { .landing-fit { zoom: 0.8117; } }
-@media (min-width: 1072px) and (max-width: 1087px) { .landing-fit { zoom: 0.8242; } }
-@media (min-width: 1088px) and (max-width: 1103px) { .landing-fit { zoom: 0.8367; } }
-@media (min-width: 1104px) and (max-width: 1119px) { .landing-fit { zoom: 0.8492; } }
-@media (min-width: 1120px) and (max-width: 1135px) { .landing-fit { zoom: 0.8617; } }
-@media (min-width: 1136px) and (max-width: 1151px) { .landing-fit { zoom: 0.8742; } }
-@media (min-width: 1152px) and (max-width: 1167px) { .landing-fit { zoom: 0.8867; } }
-@media (min-width: 1168px) and (max-width: 1183px) { .landing-fit { zoom: 0.8992; } }
-@media (min-width: 1184px) and (max-width: 1199px) { .landing-fit { zoom: 0.9117; } }
-@media (min-width: 1200px) and (max-width: 1215px) { .landing-fit { zoom: 0.9242; } }
-@media (min-width: 1216px) and (max-width: 1231px) { .landing-fit { zoom: 0.9367; } }
-@media (min-width: 1232px) and (max-width: 1247px) { .landing-fit { zoom: 0.9492; } }
-@media (min-width: 1248px) and (max-width: 1263px) { .landing-fit { zoom: 0.9617; } }
-@media (min-width: 1264px) and (max-width: 1279px) { .landing-fit { zoom: 0.9742; } }
-@media (min-width: 320px) and (max-width: 339px) { .landing-tile { zoom: 0.5082; } }
-@media (min-width: 340px) and (max-width: 359px) { .landing-tile { zoom: 0.5445; } }
-@media (min-width: 360px) and (max-width: 379px) { .landing-tile { zoom: 0.5808; } }
-@media (min-width: 380px) and (max-width: 399px) { .landing-tile { zoom: 0.6171; } }
-@media (min-width: 400px) and (max-width: 419px) { .landing-tile { zoom: 0.6534; } }
-@media (min-width: 420px) and (max-width: 439px) { .landing-tile { zoom: 0.6897; } }
-@media (min-width: 440px) and (max-width: 459px) { .landing-tile { zoom: 0.7260; } }
-@media (min-width: 460px) and (max-width: 479px) { .landing-tile { zoom: 0.7623; } }
-@media (min-width: 480px) and (max-width: 499px) { .landing-tile { zoom: 0.7985; } }
-@media (min-width: 500px) and (max-width: 519px) { .landing-tile { zoom: 0.8348; } }
-@media (min-width: 520px) and (max-width: 539px) { .landing-tile { zoom: 0.8711; } }
-@media (min-width: 540px) and (max-width: 559px) { .landing-tile { zoom: 0.9074; } }
-@media (min-width: 560px) and (max-width: 579px) { .landing-tile { zoom: 0.9437; } }
-@media (min-width: 580px) and (max-width: 599px) { .landing-tile { zoom: 0.9800; } }
-@media (max-width: 319px) { .landing-tile { zoom: 0.5; } }

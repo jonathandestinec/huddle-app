@@ -59,7 +59,7 @@ export function ContentManager({ functionId, items }: { functionId: string; item
             <button type="button" onClick={() => move(i, 1)} className="px-1 text-slate" aria-label="Move down">↓</button>
             <button
               type="button"
-              className="px-1 text-red-600"
+              className="px-1 text-danger"
               onClick={() => start(async () => void (await removeContentItemAction(it.id), router.refresh()))}
             >
               Remove
@@ -99,7 +99,7 @@ export function ContentManager({ functionId, items }: { functionId: string; item
           Add link
         </Button>
       </form>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </div>
   );
 }
