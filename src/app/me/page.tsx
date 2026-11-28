@@ -17,7 +17,7 @@ export default async function MePage() {
           <h1 className="heading text-4xl">
             Your events
           </h1>
-          <p className="mt-2 text-slate">Enter the email you used, and we&apos;ll send you a link to see your numbers, seats and content.</p>
+          <p className="mt-2 text-slate">See your numbers, seats and recordings.</p>
           <LoginForm callbackURL="/me" />
         </div>
       </main>

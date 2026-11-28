@@ -104,7 +104,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
       {info && <p className="rounded-2xl bg-mist px-4 py-3 font-medium text-ink">{info}</p>}
 
       <section>
-        <h2 className="mb-3 text-[0.95rem] font-medium text-slate">Or tap a number to call it</h2>
+        <h2 className="mb-3 text-[0.95rem] font-medium text-slate">Or tap a number</h2>
         <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
           {Array.from({ length: state.max - state.min + 1 }, (_, i) => state.min + i).map((n) => {
             const c = byNumber.get(n);
@@ -134,7 +134,11 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
             );
           })}
         </div>
-        <p className="mt-3 text-sm text-slate">Bright yellow: waiting · Pale yellow: already called · Grey: nobody picked it</p>
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate" aria-label="Key">
+          <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-[4px] bg-huddle-yellow" />Waiting</li>
+          <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-[4px] bg-huddle-yellow/45" />Called</li>
+          <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-[4px] bg-mist" />Free</li>
+        </ul>
       </section>
     </div>
   );

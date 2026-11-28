@@ -75,9 +75,9 @@ export function RecordingPlayer() {
           )}
         </button>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[1.0625rem]">Sunday service · full recording</span>
+          <span className="block truncate text-[1.0625rem]">Sunday service</span>
           <span className="block truncate text-sm text-[#d8d4c8]" aria-live="polite">
-            {playing || t > 0 ? chapter.label : "Unlocked for everyone who joined"}
+            {playing || t > 0 ? chapter.label : "Full recording"}
           </span>
         </span>
         <span className="numeral pr-3 text-[0.9rem] !tracking-normal">{fmt(playing || t > 0 ? t : LENGTH)}</span>

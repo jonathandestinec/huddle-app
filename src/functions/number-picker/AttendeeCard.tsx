@@ -78,7 +78,7 @@ export function NumberPickerCard({
     setMessage(undefined);
     if (anonNeedsCode && !code.trim()) {
       playSound("bonk");
-      setMessage("Type the access code first, then tap your number.");
+      setMessage("Enter the code first, then tap a number.");
       return;
     }
     // Named pickers: ask who they are OUTSIDE the transition — React holds transition state
@@ -113,9 +113,9 @@ export function NumberPickerCard({
         : fn.gate === "paid" && fn.priceKobo && !unlocked
           ? `Tap a free number to claim it for ${formatNaira(fn.priceKobo)}.`
           : anonymous
-            ? "Tap a free number — no name needed. One number per phone."
+            ? "Tap a free number. No name needed."
             : emailOnly
-              ? "Tap a free number. We only ask for your email — the host never sees who picked which."
+              ? "Tap a free number. Only your email is needed."
             : "Tap a free number to make it yours.";
 
   const total = state.max - state.min + 1;
@@ -142,7 +142,7 @@ export function NumberPickerCard({
           <p className="text-xs font-bold uppercase tracking-[0.18em] opacity-70">{isCalled ? "It's your turn" : "Your number"}</p>
           <p className="numeral mt-1 text-[5.5rem] leading-none">{mine}</p>
           <p className="mx-auto mt-3 max-w-[16rem] text-sm opacity-80">
-            {isCalled ? "The host just called your number." : "Keep this page open — it lights up when your number is called."}
+            {isCalled ? "The host just called your number." : "Keep this page open. It lights up when it’s your turn."}
           </p>
         </div>
         {state.called != null && !isCalled && (

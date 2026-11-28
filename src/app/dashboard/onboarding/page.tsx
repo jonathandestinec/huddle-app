@@ -9,7 +9,7 @@ export default async function OnboardingPage() {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="heading text-4xl leading-tight">Create your organisation</h1>
-      <p className="mt-2 text-slate">The first of two short steps. It takes about two minutes.</p>
+      <p className="mt-2 text-slate">Step 1 of 2</p>
       <CreateOrgForm />
     </div>
   );

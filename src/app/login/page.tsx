@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <h1 className="heading text-[2.4rem] leading-[1.04] tracking-[-0.04em]">
           Sign in to <span className="text-faint">Huddle.</span>
         </h1>
-        <p className="mt-2 text-slate">Sign in or create your organisation&apos;s account.</p>
+        <p className="mt-2 text-slate">New or returning, just use your email.</p>
         <LoginForm callbackURL={callbackURL} />
       </div>
     </main>
