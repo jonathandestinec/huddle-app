@@ -47,7 +47,7 @@ export function SharePanel({
         <Card className="text-center">
           <h2 className="heading text-3xl">Ready to publish?</h2>
           <p className="mx-auto mt-2 max-w-md text-slate">Only you can see it right now.</p>
-          {!hasFunctions && <p className="mt-3 text-sm font-medium text-[#8a5a00]">Add something for people first (step 2).</p>}
+          {!hasFunctions && <p className="mt-3 text-sm font-medium text-accent">Add something for people first (step 2).</p>}
           <Button
             size="lg"
             className="mt-6 w-full sm:w-auto"
@@ -87,12 +87,12 @@ export function SharePanel({
       )}
 
       {status === "published" && hasPicker && (
-        <Link href={`/dashboard/events/${eventId}/live`} className="flex items-center gap-4 rounded-[28px] bg-ink p-6 text-paper transition-[transform,background-color] duration-300 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-ink/90">
+        <Link href={`/dashboard/events/${eventId}/live`} className="flex items-center gap-4 rounded-[28px] bg-night p-6 text-on-night transition-[transform,background-color] duration-300 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-night-raised">
           <span>
             <span className="block heading text-2xl">Host it live</span>
             <span className="text-night-text">Call numbers on a laptop or projector.</span>
           </span>
-          <span className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-lg text-ink" aria-hidden>
+          <span className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg text-white" aria-hidden>
             →
           </span>
         </Link>

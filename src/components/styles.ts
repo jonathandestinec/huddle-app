@@ -7,8 +7,8 @@ export function cx(...c: (string | false | null | undefined)[]) {
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "ghost" | "dark" | "danger";
 
 /*
- * primary   yellow signal: the one thing to do on a screen.
- * dark      ink with yellow text: the strong alternative (hero CTA, on yellow screens).
+ * primary   an inverted pill (ink on light, off-white on dark): the one thing to do on a screen.
+ * dark      kept as an alias of primary for older call sites.
  * secondary white object with a hairline.
  * quiet     mist fill, for secondary actions inside white cards.
  */
@@ -19,10 +19,9 @@ export const buttonClass = (variant: ButtonVariant = "primary", size: "md" | "lg
     "transition-[transform,background-color,box-shadow,opacity] duration-200 ease-[var(--ease-out)] active:scale-[0.97]",
     "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15",
     "disabled:pointer-events-none disabled:opacity-45",
-    variant === "primary" && "bg-huddle-yellow text-ink [@media(hover:hover)]:hover:bg-huddle-yellow-deep",
-    variant === "dark" && "bg-ink text-huddle-yellow [@media(hover:hover)]:hover:bg-ink/85",
+    (variant === "primary" || variant === "dark") && "bg-ink text-paper [@media(hover:hover)]:hover:bg-ink/85",
     variant === "secondary" && "bg-surface text-ink ring-1 ring-line [@media(hover:hover)]:hover:ring-ink/30",
-    variant === "quiet" && "bg-mist text-ink [@media(hover:hover)]:hover:bg-[#e8e8e2]",
+    variant === "quiet" && "bg-mist text-ink [@media(hover:hover)]:hover:bg-ink/[0.08]",
     variant === "ghost" && "text-ink [@media(hover:hover)]:hover:bg-mist",
     variant === "danger" && "text-danger [@media(hover:hover)]:hover:bg-danger/[0.06]",
   );

@@ -39,7 +39,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         } catch {}
         listeners.forEach((l) => l());
       }}
-      className={`flex h-9 w-9 items-center justify-center rounded-full text-[var(--fl-muted)] transition-colors hover:text-[var(--fl-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fl-accent)] ${className}`}
+      className={`flex h-9 w-9 items-center justify-center rounded-full text-slate transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
     >
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
         {theme === "light" ? (

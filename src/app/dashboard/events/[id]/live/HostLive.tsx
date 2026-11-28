@@ -39,11 +39,11 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
   };
 
   const banner = (big: boolean) => (
-    <div className={cx("rounded-[28px] text-center", big ? "bg-night p-10 text-paper" : "bg-surface p-8 text-ink shadow-object")} aria-live="polite">
+    <div className={cx("rounded-[28px] text-center", big ? "bg-night p-10 text-on-night" : "bg-surface p-8 text-ink shadow-object")} aria-live="polite">
       <p className={cx("eyebrow", big ? "text-night-text" : "text-slate")}>Now calling</p>
       <p
         key={state.called ?? "none"}
-        className={cx("numeral animate-[sheet-in_300ms_var(--ease-drawer)] leading-none tracking-[-0.04em]", big ? "text-[clamp(6rem,24vw,18rem)] text-huddle-yellow" : "text-[clamp(5rem,18vw,14rem)]")}
+        className={cx("numeral animate-[sheet-in_300ms_var(--ease-drawer)] leading-none tracking-[-0.04em]", big ? "text-[clamp(6rem,24vw,18rem)] text-on-night" : "text-[clamp(5rem,18vw,14rem)]")}
       >
         {state.called ?? <span className={cx("block py-[0.35em] font-sans text-[clamp(1.4rem,3vw,2rem)] font-medium tracking-[-0.02em]", big ? "text-night-text" : "text-slate")}>No number called yet</span>}
       </p>
@@ -53,17 +53,17 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
 
   if (present) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-ink p-8 text-paper">
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-night p-8 text-on-night">
         <p className="flex items-center gap-3 text-xl text-night-text">
-          <span className="h-2.5 w-2.5 rounded-full bg-huddle-yellow" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent" />
           {title} · Live
         </p>
         <div className="w-full max-w-4xl">{banner(true)}</div>
         <div className="flex gap-3">
-          <Button size="lg" onClick={callNext} disabled={pending || waiting === 0}>
+          <Button size="lg" className="!bg-on-night !text-night" onClick={callNext} disabled={pending || waiting === 0}>
             Call next number
           </Button>
-          <Button variant="secondary" size="lg" className="!bg-night-raised !text-paper !ring-0" onClick={() => setPresent(false)}>
+          <Button variant="secondary" size="lg" className="!bg-night-raised !text-on-night !ring-0" onClick={() => setPresent(false)}>
             Exit full screen
           </Button>
         </div>
@@ -100,7 +100,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
         </Button>
       </div>
 
-      {error && <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-[#8f3328]">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-danger">{error}</p>}
       {info && <p className="rounded-2xl bg-mist px-4 py-3 font-medium text-ink">{info}</p>}
 
       <section>
@@ -125,7 +125,7 @@ export function HostLive({ functionId, eventId, title, initial }: { functionId: 
                   !c && "bg-mist/70 text-ink/45",
                   c?.status === "held" && "bg-mist text-ink/40",
                   c?.status === "confirmed" && !isCalled && (c.calledAt ? "bg-huddle-yellow/45" : "bg-huddle-yellow"),
-                  isCalled && "bg-ink text-huddle-yellow",
+                  isCalled && "bg-ink text-paper",
                 )}
               >
                 {n}

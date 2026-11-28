@@ -21,7 +21,7 @@ export function PriceDemo() {
             onClick={() => setPrice(p)}
             className={cx(
               "numeral min-h-11 rounded-full px-4 text-sm !tracking-normal transition-colors",
-              price === p ? "bg-ink text-paper" : "bg-mist [@media(hover:hover)]:hover:bg-[#e8e8e2]",
+              price === p ? "bg-ink text-paper" : "bg-mist [@media(hover:hover)]:hover:bg-ink/[0.08]",
             )}
           >
             {p === 0 ? "Free" : naira(p)}

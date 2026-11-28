@@ -112,7 +112,7 @@ export function AttendeeShell({
           </div>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-[#8f3328]">
+          <p role="alert" className="mt-3 rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-danger">
             {error}
           </p>
         )}

@@ -110,7 +110,7 @@ export function FunctionEditor({
         </Field>
       )}
       {error && (
-        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-[#8f3328]">
+        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-danger">
           {error}
         </p>
       )}

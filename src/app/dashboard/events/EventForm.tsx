@@ -89,7 +89,7 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
       </Card>
 
       {error && (
-        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-[#8f3328]">
+        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-danger">
           {error}
         </p>
       )}

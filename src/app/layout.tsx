@@ -1,20 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Host_Grotesk, Newsreader } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const hostGrotesk = Host_Grotesk({
-  variable: "--font-host-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
-/* Framer-landing test: editorial serif + small sans. */
+/* Editorial serif for headlines and big numbers; a small, clean sans for everything you read or press. */
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] });
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
@@ -31,11 +19,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Huddle", description },
 };
 
-export const viewport: Viewport = { themeColor: "#f6f6f3" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0d0c" },
+  ],
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${hostGrotesk.variable} ${geistMono.variable} ${newsreader.variable} ${geist.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${newsreader.variable} ${geist.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

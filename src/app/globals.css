@@ -1,82 +1,132 @@
 @import "tailwindcss";
 
 /*
- * Huddle v4: "playful objects".
- * One signal (yellow), a warm grey ground, white objects, ink, and four pastels that live only on pills and objects.
- * Host Grotesk for everything you read; Geist Mono for seats, numbers, times and pills.
+ * Huddle: editorial, dark-first, with a light twin.
+ * Near-black ground and warm off-white type (or the reverse in light), one warm red accent used small,
+ * and a soft warm tint for "yours / selected". Newsreader for headlines and big numbers, Geist for everything else.
+ * Every colour is a variable, so the whole app follows the device (or a saved choice on <html data-theme>).
  */
+:root {
+  --bg: #f4f1ec;
+  --surface: #fbfaf7;
+  --mist: #ebe7e0;
+  --line-solid: #e0dbd3;
+  --fg: #151413;
+  --muted: #6b6761;
+  --faint: #9a958e;
+  --accent: #d9472b;
+  --signal: #f2cdbf;
+  --signal-deep: #e9b6a4;
+  --signal-soft: #f7e0d7;
+  --footer: #e8e4dc;
+  --glass: rgb(244 241 236 / 0.62);
+  --scrim: rgb(21 20 19 / 0.35);
+  --sh-object: 0 18px 44px -20px rgb(21 20 19 / 0.18);
+  --sh-lift: 0 2px 4px rgb(21 20 19 / 0.05), 0 18px 40px -18px rgb(21 20 19 / 0.25);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0d0c;
+    --surface: #171614;
+    --mist: #22211e;
+    --line-solid: #2b2a27;
+    --fg: #f3efe8;
+    --muted: #9b968e;
+    --faint: #6f6b64;
+    --accent: #e8593c;
+    --signal: #4c241b;
+    --signal-deep: #5f2d21;
+    --signal-soft: #391b15;
+    --footer: #060505;
+    --glass: rgb(26 25 23 / 0.55);
+    --scrim: rgb(0 0 0 / 0.55);
+    --sh-object: 0 0 0 1px rgb(243 239 232 / 0.06);
+    --sh-lift: 0 0 0 1px rgb(243 239 232 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0d0c;
+  --surface: #171614;
+  --mist: #22211e;
+  --line-solid: #2b2a27;
+  --fg: #f3efe8;
+  --muted: #9b968e;
+  --faint: #6f6b64;
+  --accent: #e8593c;
+  --signal: #4c241b;
+  --signal-deep: #5f2d21;
+  --signal-soft: #391b15;
+  --footer: #060505;
+  --glass: rgb(26 25 23 / 0.55);
+  --scrim: rgb(0 0 0 / 0.55);
+  --sh-object: 0 0 0 1px rgb(243 239 232 / 0.06);
+  --sh-lift: 0 0 0 1px rgb(243 239 232 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
 @theme {
-  /* Signal: "now" or "yours". The button, the live dot, a reserved seat, your turn. */
-  --color-huddle-yellow: #fef16c;
-  --color-huddle-yellow-deep: #f2db2b;
-  --color-huddle-yellow-soft: #fff6b0;
+  /* "Yours / selected / waiting": a soft warm tint (kept under the old name so every screen follows). */
+  --color-huddle-yellow: var(--signal);
+  --color-huddle-yellow-deep: var(--signal-deep);
+  --color-huddle-yellow-soft: var(--signal-soft);
+  /* The one warm red, used small: live dots, arrows, link hovers. */
+  --color-accent: var(--accent);
 
-  --color-ink: #141414;
-  /* Page ground. White objects sit on it. */
-  --color-paper: #f6f6f3;
-  /* Objects: cards, fields, the nav pill. */
-  --color-surface: #ffffff;
-  /* One step below surface: tracks, quiet buttons, empty seats. */
-  --color-mist: #f1f1ec;
-  /* Hairlines and object outlines. */
-  --color-line: #e6e6e1;
-  /* Secondary text (5.9:1 on ground). */
-  --color-slate: #5f625f;
-  /* The softened second line of a headline. Large text only (24px+). */
-  --color-faint: #8a8d8a;
-  /* Dark objects (Host Live, the door screen). */
-  --color-night: #1e1f21;
-  --color-night-raised: #2a2b2d;
-  --color-night-text: #a9aba6;
-  --color-danger: #b4483c;
+  --color-ink: var(--fg);
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-mist: var(--mist);
+  --color-line: var(--line-solid);
+  --color-slate: var(--muted);
+  --color-faint: var(--faint);
+  /* Always-dark objects (Host Live door screen), the same in both themes. */
+  --color-night: #141312;
+  --color-night-raised: #24221f;
+  --color-night-text: #a6a198;
+  --color-on-night: #f3efe8;
+  --color-danger: #c0503e;
 
-  /* Pastels: pills and objects only, never behind a headline. */
-  --color-huddle-coral: #ff8a5b;
-  --color-huddle-pink: #f7c6e8;
-  --color-huddle-sky: #b8ddfb;
-  --color-huddle-lilac: #cdbbfa;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* A held object resting on the ground. */
-  --shadow-object: 0 20px 50px rgb(20 20 20 / 0.06);
-  /* Things that truly float over the page: the sticky save bar, sheets, menus. */
-  --shadow-lift: 0 2px 4px rgb(20 20 20 / 0.04), 0 18px 40px -18px rgb(20 20 20 / 0.22);
+  --shadow-object: var(--sh-object);
+  --shadow-lift: var(--sh-lift);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Headlines: Host Grotesk medium, tight tracking. One per block. */
+/* Headlines: Newsreader, regular weight, gently tight. One per block. */
 @utility heading {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 
-/* Small mono labels: caps, open tracking. Seats, times, section numbers. */
+/* Small labels: tiny caps with open tracking. */
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1.3;
 }
 
-/* Mono numerals for numbers that matter (your number, now calling, stats). */
+/* Numbers that matter (your number, now calling, stats): Newsreader with even-width figures. */
 @utility numeral {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 html {
-  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
   /* 17px base: easier reading for everyone. */
@@ -87,11 +137,12 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 ::selection {
-  background: var(--color-huddle-yellow);
-  color: var(--color-ink);
+  background: var(--accent);
+  color: #fff;
 }
 
 /* Inputs under 16px make iOS zoom the page. */
@@ -139,8 +190,8 @@ button {
 
 /* "It's you": a ring that pulses out from the card once it lights up. */
 @keyframes turn-ring {
-  from { box-shadow: 0 0 0 0 rgb(254 241 108 / 0.9); }
-  to { box-shadow: 0 0 0 26px rgb(254 241 108 / 0); }
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 26px color-mix(in oklab, var(--accent) 0%, transparent); }
 }
 .turn-ring {
   animation: turn-ring 1.4s var(--ease-out) 3;
@@ -205,46 +256,19 @@ button {
  * Light twin for light devices. A saved choice (data-theme) beats the device setting.
  */
 .fl {
-  --fl-bg: #f4f1ec;
-  --fl-raised: #ebe7e0;
-  --fl-fg: #151413;
-  --fl-muted: #6e6a64;
-  --fl-line: rgb(21 20 19 / 0.1);
-  --fl-glass: rgb(244 241 236 / 0.62);
-  --fl-pill-bg: #151413;
-  --fl-pill-fg: #f4f1ec;
-  --fl-accent: #d9472b;
-  --fl-scrim: rgb(21 20 19 / 0.35);
+  --fl-bg: var(--bg);
+  --fl-raised: var(--mist);
+  --fl-fg: var(--fg);
+  --fl-muted: var(--muted);
+  --fl-line: color-mix(in oklab, var(--fg) 10%, transparent);
+  --fl-glass: var(--glass);
+  --fl-pill-bg: var(--fg);
+  --fl-pill-fg: var(--bg);
+  --fl-accent: var(--accent);
+  --fl-scrim: var(--scrim);
   background: var(--fl-bg);
   color: var(--fl-fg);
   font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .fl {
-    --fl-bg: #0e0d0c;
-    --fl-raised: #1a1917;
-    --fl-fg: #f3efe8;
-    --fl-muted: #8c877f;
-    --fl-line: rgb(243 239 232 / 0.1);
-    --fl-glass: rgb(26 25 23 / 0.55);
-    --fl-pill-bg: #f3efe8;
-    --fl-pill-fg: #0e0d0c;
-    --fl-scrim: rgb(0 0 0 / 0.5);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] .fl {
-  --fl-bg: #0e0d0c;
-  --fl-raised: #1a1917;
-  --fl-fg: #f3efe8;
-  --fl-muted: #8c877f;
-  --fl-line: rgb(243 239 232 / 0.1);
-  --fl-glass: rgb(26 25 23 / 0.55);
-  --fl-pill-bg: #f3efe8;
-  --fl-pill-fg: #0e0d0c;
-  --fl-scrim: rgb(0 0 0 / 0.5);
-  color-scheme: dark;
 }
 .fl-serif {
   font-family: var(--font-newsreader), ui-serif, Georgia, serif;

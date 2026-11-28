@@ -37,7 +37,7 @@ export function StoreCard({
         aria-label={`${label}: ${added ? "change settings" : "add to event"}`}
         className="flex w-full items-center gap-4 rounded-[28px] p-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink/15 sm:px-6"
       >
-        <span className={cx("hidden h-11 w-11 shrink-0 items-center justify-center rounded-full sm:flex", added ? "bg-ink text-huddle-yellow" : "bg-mist text-ink")}>
+        <span className={cx("hidden h-11 w-11 shrink-0 items-center justify-center rounded-full sm:flex", added ? "bg-ink text-paper" : "bg-mist text-ink")}>
           <NamedIcon name={icon} size={20} />
         </span>
         <span className="min-w-0 flex-1">
