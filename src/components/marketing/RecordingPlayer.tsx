@@ -24,41 +24,46 @@ const chapters = [
 export function RecordingPlayer() {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const last = useRef(0);
+  const last = useRef<number | null>(null);
+  const time = useRef(0);
+  const seek = (v: number) => {
+    time.current = v;
+    setT(v);
+  };
 
   useEffect(() => {
     if (!playing) return;
     let raf = 0;
-    last.current = performance.now();
+    last.current = null;
     const tick = (now: number) => {
-      const dt = (now - last.current) / 1000;
+      // The first frame only starts the clock. Phones can stamp a frame slightly before the moment playback began,
+      // so a gap is never allowed to be negative (time must not run backwards).
+      const dt = last.current === null ? 0 : Math.max(0, (now - last.current) / 1000);
       last.current = now;
-      setT((v) => {
-        const n = v + dt * SPEED;
-        if (n >= LENGTH) {
-          setPlaying(false);
-          return LENGTH;
-        }
-        return n;
-      });
+      const next = Math.min(LENGTH, Math.max(0, time.current + dt * SPEED));
+      seek(next);
+      if (next >= LENGTH) {
+        setPlaying(false);
+        return;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [playing]);
 
-  const chapter = [...chapters].reverse().find((c) => t >= c.at)!;
+  const chapter = [...chapters].reverse().find((c) => t >= c.at) ?? chapters[0];
   const pct = (t / LENGTH) * 100;
 
   return (
-    <div className="absolute inset-x-5 bottom-5 flex flex-col gap-2 rounded-[30px] bg-[rgb(26_22_14/0.74)] p-3 text-paper">
+    <div className="absolute inset-x-5 bottom-5 flex flex-col gap-2 rounded-[30px] bg-[rgb(20_17_12/0.78)] p-3 text-on-night">
       <div className="flex items-center gap-3.5">
         <button
           type="button"
           aria-label={playing ? "Pause recording" : "Play recording"}
           onClick={() => {
             playSound("tap");
-            if (t >= LENGTH) setT(0);
+            if (t >= LENGTH) seek(0);
             setPlaying((p) => !p);
           }}
           className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#141312] transition-transform active:scale-95"
@@ -87,7 +92,7 @@ export function RecordingPlayer() {
         min={0}
         max={LENGTH}
         value={Math.round(t)}
-        onChange={(e) => setT(Number(e.target.value))}
+        onChange={(e) => seek(Number(e.target.value))}
         aria-label="Skip through the recording"
         className="recording-range mx-2 mb-1"
         style={{ "--pct": `${pct}%` } as React.CSSProperties}
