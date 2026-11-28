@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MarkTile } from "@/components/Mark";
+import { Penguin } from "@/components/Penguin";
 import { SoundToggle } from "@/components/SoundToggle";
 import { requireUser } from "@/lib/auth/session";
 import { getMyOrganisations } from "@/lib/orgs/service";
@@ -10,10 +10,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
   const [org] = await getMyOrganisations(user.id);
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-paper/95">
+      <header className="sticky top-0 z-30 border-b border-ink/[0.12] bg-paper">
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
           <Link href="/dashboard" className="flex min-h-12 items-center gap-2 font-semibold">
-            <MarkTile size={36} />
+            <Penguin size={30} />
             <span className="truncate">{org?.name ?? "Huddle"}</span>
           </Link>
           <nav className="ml-auto flex items-center gap-1 text-[0.95rem]">

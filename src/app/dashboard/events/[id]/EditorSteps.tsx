@@ -47,7 +47,7 @@ export function EditorSteps({
               onClick={() => go(s.id)}
               className={cx(
                 "flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[0.95rem] font-medium transition-[background-color,color] duration-200 sm:shrink-0 sm:justify-start sm:gap-2 sm:px-4",
-                on ? "bg-ink text-paper" : "text-slate [@media(hover:hover)]:hover:text-ink",
+                on ? "bg-ink text-white" : "text-slate [@media(hover:hover)]:hover:text-ink",
               )}
             >
               <span className={cx("flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-200", on ? "bg-huddle-yellow text-ink" : "bg-surface/70")}>{i + 1}</span>

@@ -1,4 +1,3 @@
-import { CalendarIcon, PinIcon } from "@/components/Icons";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SoundToggle } from "@/components/SoundToggle";
@@ -32,26 +31,26 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
           // eslint-disable-next-line @next/next/no-img-element
           <img src={cover} alt="" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center px-6 text-center heading text-5xl">{org.name}</div>
+          <div className="flex h-full items-center justify-center px-6 text-center font-serif text-5xl italic">{org.name}</div>
         )}
       </div>
       <div className="mt-5 flex items-center gap-2 text-[0.95rem] text-slate">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {logo && <img src={logo} alt="" className="h-8 w-8 rounded-full object-cover" />}
         <span className="font-semibold text-ink">{org.name}</span>
-        {event.status === "draft" && <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-paper">Draft</span>}
+        {event.status === "draft" && <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-bold text-paper">Draft — only you can see this</span>}
         {event.status === "ended" && <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-bold">Ended</span>}
         <SoundToggle className="ml-auto" />
       </div>
-      <h1 className="mt-3 heading text-[2.9rem] leading-[1.02]">{event.title}</h1>
+      <h1 className="mt-3 font-serif text-[2.9rem] leading-[1.02]">{event.title}</h1>
       <dl className="mt-4 space-y-2 text-[1.05rem]">
         <div className="flex gap-3">
-          <dt aria-label="When" className="pt-0.5 text-slate"><CalendarIcon size={18} /></dt>
+          <dt aria-label="When">🗓️</dt>
           <dd className="font-semibold">{formatEventTime(event.startsAt)}</dd>
         </div>
         {event.venue && (
           <div className="flex gap-3">
-            <dt aria-label="Where" className="pt-0.5 text-slate"><PinIcon size={18} /></dt>
+            <dt aria-label="Where">📍</dt>
             <dd>{event.venue}</dd>
           </div>
         )}
@@ -65,7 +64,7 @@ export default async function PublicEventPage({ params }: PageProps<"/[org]/[eve
             rel="noopener noreferrer"
             className="mx-auto flex min-h-14 max-w-xl items-center justify-center gap-2 rounded-[14px] bg-ink px-6 font-bold text-paper sm:inline-flex sm:max-w-none"
           >
-            Join online ↗
+            Join the meeting online ↗
           </a>
         </div>
       )}

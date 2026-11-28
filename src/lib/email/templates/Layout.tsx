@@ -1,157 +1,32 @@
-import { Body, Button, Column, Container, Head, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
-import type { CSSProperties, ReactNode } from "react";
+import { Body, Container, Head, Html, Preview, Section, Text } from "@react-email/components";
+import type { ReactNode } from "react";
 
-/*
- * Huddle v4 email system. Table-based (via react-email) so it holds up in Gmail, Outlook and Apple Mail.
- * Ground #F6F6F3, one white object, a yellow signal, Host Grotesk with Geist Mono for numbers and labels.
- * Web fonts load where the client allows it (Apple Mail, iOS); everywhere else falls back to Helvetica / Menlo.
- */
+export const colors = { yellow: "#FEF16C", ink: "#1A1A1A", paper: "#FAFAF8", slate: "#64748B" };
 
-export const colors = {
-  yellow: "#FEF16C",
-  ink: "#141414",
-  paper: "#F6F6F3",
-  surface: "#FFFFFF",
-  mist: "#F1F1EC",
-  line: "#E6E6E1",
-  slate: "#5F625F",
-  faint: "#8A8D8A",
-};
-export const fonts = {
-  sans: "'Host Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif",
-  mono: "'Geist Mono', ui-monospace, Menlo, Consolas, 'Courier New', monospace",
-};
-
-const base = () => (process.env.APP_URL ?? "").replace(/\/$/, "");
-
-export const text = {
-  eyebrow: { fontFamily: fonts.mono, fontSize: 12, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.slate, margin: 0 } as CSSProperties,
-  heading: { fontFamily: fonts.sans, fontSize: 32, lineHeight: "36px", fontWeight: 500, letterSpacing: "-0.03em", color: colors.ink, margin: "14px 0 0" } as CSSProperties,
-  body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: "25px", color: colors.slate, margin: "14px 0 0" } as CSSProperties,
-  small: { fontFamily: fonts.sans, fontSize: 13, lineHeight: "20px", color: colors.slate, margin: 0 } as CSSProperties,
-};
-
-/** Big eyebrow, headline in ink, optional softened second line. */
-export function Headline({ eyebrow, children, soft }: { eyebrow: string; children?: ReactNode; soft?: ReactNode }) {
+export function EmailLayout({ preview, children }: { preview: string; children: ReactNode }) {
   return (
-    <>
-      <Text style={text.eyebrow}>{eyebrow}</Text>
-      <Text style={text.heading}>
-        {children}
-        {soft && (
-          <>
-            <br />
-            <span style={{ color: colors.faint }}>{soft}</span>
-          </>
-        )}
-      </Text>
-    </>
-  );
-}
-
-export function P({ children, style }: { children?: ReactNode; style?: CSSProperties }) {
-  return <Text style={{ ...text.body, ...style }}>{children}</Text>;
-}
-
-/** Pill button. `yellow` is the one thing to do; `ink` when yellow is already used on the page (e.g. a number ticket). */
-export function PillButton({ href, children, tone = "yellow" }: { href: string; children: ReactNode; tone?: "yellow" | "ink" }) {
-  return (
-    <Button
-      href={href}
-      style={{
-        backgroundColor: tone === "yellow" ? colors.yellow : colors.ink,
-        color: tone === "yellow" ? colors.ink : colors.yellow,
-        fontFamily: fonts.sans,
-        fontSize: 16,
-        fontWeight: 500,
-        borderRadius: 999,
-        padding: "16px 28px",
-        textDecoration: "none",
-        display: "inline-block",
-        marginTop: 28,
-      }}
-    >
-      {children}
-    </Button>
-  );
-}
-
-/** Label/value rows in mono, under a dashed rule, like the receipt on the homepage. */
-export function Details({ rows }: { rows: [string, ReactNode][] }) {
-  return (
-    <Section style={{ marginTop: 28, borderTop: `1px dashed #D9D9D3`, paddingTop: 10 }}>
-      {rows.map(([k, v]) => (
-        <Row key={k}>
-          <Column style={{ fontFamily: fonts.mono, fontSize: 13, color: colors.slate, padding: "8px 0", verticalAlign: "top", width: "38%" }}>{k}</Column>
-          <Column style={{ fontFamily: fonts.mono, fontSize: 13, color: colors.ink, padding: "8px 0", textAlign: "right", verticalAlign: "top" }}>{v}</Column>
-        </Row>
-      ))}
-    </Section>
-  );
-}
-
-export function EmailLayout({
-  preview,
-  eyebrow,
-  reason,
-  children,
-}: {
-  preview: string;
-  /** Small mono label at the top right, e.g. "Sign in", "Receipt". */
-  eyebrow?: string;
-  /** Why this email arrived. Shown in the footer. */
-  reason?: string;
-  children?: ReactNode;
-}) {
-  const url = base();
-  return (
-    <Html lang="en">
-      <Head>
-        <meta name="color-scheme" content="light" />
-        <meta name="supported-color-schemes" content="light" />
-        <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
-      </Head>
+    <Html>
+      <Head />
       <Preview>{preview}</Preview>
-      <Body style={{ backgroundColor: colors.paper, margin: 0, padding: "40px 12px", fontFamily: fonts.sans, color: colors.ink }}>
-        <Container style={{ maxWidth: 520, margin: "0 auto" }}>
-          <Section style={{ padding: "0 8px 22px" }}>
-            <Row>
-              <Column style={{ width: 48, verticalAlign: "middle" }}>
-                <Link href={url || undefined}>
-                  <Img src={`${url}/brand/email/mark-tile.png`} width="40" height="40" alt="Huddle" style={{ display: "block", borderRadius: 999 }} />
-                </Link>
-              </Column>
-              <Column style={{ verticalAlign: "middle" }}>
-                <Text style={{ margin: 0, fontFamily: fonts.sans, fontSize: 24, fontWeight: 500, letterSpacing: "-0.045em", color: colors.ink }}>huddle</Text>
-              </Column>
-              {eyebrow && (
-                <Column style={{ verticalAlign: "middle", textAlign: "right" }}>
-                  <Text style={{ ...text.eyebrow, display: "inline-block", backgroundColor: colors.surface, border: `1px solid ${colors.line}`, borderRadius: 999, padding: "7px 12px" }}>
-                    {eyebrow}
-                  </Text>
-                </Column>
-              )}
-            </Row>
-          </Section>
-
-          <Section style={{ backgroundColor: colors.surface, borderRadius: 28, padding: "40px 36px", boxShadow: "0 20px 50px rgba(20,20,20,0.06)" }}>{children}</Section>
-
-          <Section style={{ padding: "26px 8px 0" }}>
-            <Text style={{ ...text.small, color: colors.ink, fontWeight: 500 }}>Seats, numbers and recordings on one link.</Text>
-            {reason && <Text style={{ ...text.small, marginTop: 6 }}>{reason}</Text>}
-            <Text style={{ ...text.small, marginTop: 14, color: colors.faint }}>
-              {url ? (
-                <Link href={url} style={{ color: colors.faint, textDecoration: "underline" }}>
-                  {url.replace(/^https?:\/\//, "")}
-                </Link>
-              ) : (
-                "Huddle"
-              )}{" "}
-              · Built by The Watchers Channel &amp; Vivant Enterprises
-            </Text>
-          </Section>
+      <Body style={{ backgroundColor: colors.paper, fontFamily: "Urbanist, Helvetica, Arial, sans-serif", color: colors.ink }}>
+        <Container style={{ maxWidth: 480, margin: "0 auto", padding: "32px 20px" }}>
+          <Text style={{ fontSize: 22, fontFamily: "Georgia, serif", margin: "0 0 24px" }}>🐧 Huddle</Text>
+          <Section style={{ backgroundColor: "#FFFFFF", borderRadius: 16, padding: 24 }}>{children}</Section>
+          <Text style={{ color: colors.slate, fontSize: 12, marginTop: 24 }}>
+            Where organisations bring their people together.
+          </Text>
         </Container>
       </Body>
     </Html>
   );
 }
+
+export const buttonStyle = {
+  backgroundColor: colors.yellow,
+  color: colors.ink,
+  borderRadius: 999,
+  padding: "12px 22px",
+  fontWeight: 700,
+  textDecoration: "none",
+  display: "inline-block",
+};

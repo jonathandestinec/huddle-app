@@ -15,7 +15,7 @@ export function ConfigFields({
 }) {
   if (type === "rsvp") {
     return (
-      <Field label="How many seats?">
+      <Field label="How many seats?" hint="Leave empty if there's no limit.">
         <Input
           inputMode="numeric"
           value={config.capacity == null ? "" : String(config.capacity)}
@@ -40,9 +40,9 @@ export function ConfigFields({
             value={pickerMode(config)}
             onChange={(v) => onChange({ ...config, mode: v, anonymous: v === "anonymous" })}
             options={[
-              { value: "named", label: "Ask for names", hint: "You see who has each number" },
-              { value: "private", label: "Email only", hint: "Names stay hidden" },
-              { value: "anonymous", label: "Fully anonymous", hint: "No details. One per phone." },
+              { value: "named", label: "Ask for names", hint: "Name and email. You see who holds each number." },
+              { value: "private", label: "Email only", hint: "Just an email, for receipts and payment. You never see who's who." },
+              { value: "anonymous", label: "Fully anonymous", hint: "Nothing at all — one number per phone. Free or code only." },
             ]}
           />
         </div>
