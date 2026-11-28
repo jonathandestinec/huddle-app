@@ -17,7 +17,7 @@ export function LoginForm({ callbackURL }: { callbackURL: string }) {
   if (state === "sent") {
     return (
       <div className="mt-8 rounded-3xl bg-surface p-6" role="status">
-        <p className="text-xl font-bold">Check your email ✉️</p>
+        <p className="text-xl font-bold">Check your email</p>
         <p className="mt-2 text-slate">
           We sent a sign-in link to <strong className="text-ink">{email}</strong>. Open it on this phone or computer. It may take a minute — check your spam folder too.
         </p>

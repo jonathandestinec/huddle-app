@@ -9,7 +9,7 @@ export default async function NewEventPage() {
       <Link href="/dashboard/events" className="inline-flex min-h-12 items-center font-semibold text-slate">
         ← All events
       </Link>
-      <h1 className="mt-1 font-serif text-[2.6rem] leading-none sm:text-5xl">Create an event</h1>
+      <h1 className="mt-1 heading text-[2.6rem] leading-none sm:text-5xl">Create an event</h1>
       <p className="mb-8 mt-2 text-slate">Start with a name and a date. Next you&apos;ll choose what people get.</p>
       <EventForm />
     </div>

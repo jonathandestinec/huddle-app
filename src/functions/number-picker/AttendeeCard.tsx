@@ -140,9 +140,9 @@ export function NumberPickerCard({
           aria-live="polite"
         >
           <p className="text-xs font-bold uppercase tracking-[0.18em] opacity-70">{isCalled ? "It's your turn" : "Your number"}</p>
-          <p className="mt-1 font-serif text-[5.5rem] leading-none tabular-nums">{mine}</p>
+          <p className="numeral mt-1 text-[5.5rem] leading-none">{mine}</p>
           <p className="mx-auto mt-3 max-w-[16rem] text-sm opacity-80">
-            {isCalled ? "The host just called your number. 🎉" : "Keep this page open — it lights up when your number is called."}
+            {isCalled ? "The host just called your number." : "Keep this page open — it lights up when your number is called."}
           </p>
         </div>
         {state.called != null && !isCalled && (
@@ -165,7 +165,7 @@ export function NumberPickerCard({
         {state.called != null && (
           <div className="rounded-2xl bg-ink p-4 text-center text-paper">
             <p className="text-xs uppercase tracking-wide opacity-70">Now calling</p>
-            <p className="font-serif text-5xl">#{state.called}</p>
+            <p className="numeral text-5xl">{state.called}</p>
           </div>
         )}
         <div className="flex items-baseline justify-between gap-3">
@@ -186,7 +186,7 @@ export function NumberPickerCard({
           </label>
         )}
         {message && (
-          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 font-medium text-red-800">
+          <p role="alert" className="rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-[#8f3328]">
             {message}
           </p>
         )}
