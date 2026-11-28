@@ -1,35 +1,30 @@
-import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Host_Grotesk } from "next/font/google";
+import type { Metadata } from "next";
+import { Instrument_Serif, Urbanist } from "next/font/google";
 import "./globals.css";
 
-const hostGrotesk = Host_Grotesk({
-  variable: "--font-host-grotesk",
+const urbanist = Urbanist({
+  variable: "--font-urbanist",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
-
-const description =
-  "Seats, numbers and recordings for churches and community events. Share one link. No app to download, no password to remember.";
 
 export const metadata: Metadata = {
-  title: { default: "Huddle: seats, numbers and recordings for your events", template: "%s · Huddle" },
-  description,
-  openGraph: { title: "Huddle", description, siteName: "Huddle", type: "website" },
-  twitter: { card: "summary_large_image", title: "Huddle", description },
+  title: "Huddle — Where organisations bring their people together",
+  description:
+    "Create events, engage your community, and earn from what you build — all in one place.",
 };
-
-export const viewport: Viewport = { themeColor: "#f6f6f3" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hostGrotesk.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">{children}</body>
+    <html lang="en" className={`${urbanist.variable} ${instrumentSerif.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-paper text-ink font-sans">{children}</body>
     </html>
   );
 }

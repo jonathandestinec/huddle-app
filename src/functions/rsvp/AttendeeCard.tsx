@@ -56,11 +56,11 @@ export function RsvpCard({
               Reserve my seat
             </Button>
           )}
-          {error && <p className="mt-2 text-danger">{error}</p>}
+          {error && <p className="mt-2 text-red-600">{error}</p>}
         </div>
       }
     >
-      <p className="heading text-2xl">You&apos;re on the list ✓</p>
+      <p className="font-serif text-2xl">You&apos;re on the list ✓</p>
       {left && <p className="text-sm text-slate">{left}</p>}
     </AttendeeShell>
   );
