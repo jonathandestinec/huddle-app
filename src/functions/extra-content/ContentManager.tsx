@@ -1,5 +1,4 @@
 "use client";
-import { NamedIcon } from "@/components/Icons";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button, Input } from "@/components/ui";
@@ -54,13 +53,13 @@ export function ContentManager({ functionId, items }: { functionId: string; item
       <ul className="space-y-2">
         {items.map((it, i) => (
           <li key={it.id} className="flex items-center gap-2 rounded-xl bg-paper px-3 py-2 text-sm">
-            <NamedIcon name={it.kind === "file" ? "file" : "link"} size={18} />
+            <span>{it.kind === "file" ? "📄" : "🔗"}</span>
             <span className="flex-1 truncate">{it.title}</span>
             <button type="button" onClick={() => move(i, -1)} className="px-1 text-slate" aria-label="Move up">↑</button>
             <button type="button" onClick={() => move(i, 1)} className="px-1 text-slate" aria-label="Move down">↓</button>
             <button
               type="button"
-              className="px-1 text-danger"
+              className="px-1 text-red-600"
               onClick={() => start(async () => void (await removeContentItemAction(it.id), router.refresh()))}
             >
               Remove
@@ -100,7 +99,7 @@ export function ContentManager({ functionId, items }: { functionId: string; item
           Add link
         </Button>
       </form>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
 }

@@ -29,7 +29,7 @@ test("organiser sets up an event, attendee claims a number, host calls it", asyn
 
   await page.getByRole("tab", { name: /Share/ }).click();
   await page.getByRole("button", { name: "Publish event" }).click();
-  await expect(page.getByText("Your event is live")).toBeVisible();
+  await expect(page.getByText("Your event is live 🎉")).toBeVisible();
   const publicUrl = await page.getByRole("link", { name: /See what people see/ }).getAttribute("href");
   expect(publicUrl).toBeTruthy();
 

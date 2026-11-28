@@ -16,10 +16,10 @@ export function LoginForm({ callbackURL }: { callbackURL: string }) {
 
   if (state === "sent") {
     return (
-      <div className="mt-8 rounded-3xl bg-mist p-6" role="status">
-        <p className="text-xl font-bold">Check your email</p>
+      <div className="mt-8 rounded-3xl bg-surface p-6" role="status">
+        <p className="text-xl font-bold">Check your email ✉️</p>
         <p className="mt-2 text-slate">
-          We sent a link to <strong className="text-ink">{email}</strong>. Check spam if it’s not there in a minute.
+          We sent a sign-in link to <strong className="text-ink">{email}</strong>. Open it on this phone or computer. It may take a minute — check your spam folder too.
         </p>
         <button type="button" onClick={() => setState("idle")} className="mt-4 min-h-12 font-semibold underline">
           Use a different email
@@ -31,7 +31,7 @@ export function LoginForm({ callbackURL }: { callbackURL: string }) {
   return (
     <div className="mt-8 space-y-5">
       <form onSubmit={sendLink} className="space-y-4">
-        <Field label="Your email" error={state === "error" ? "That didn't work. Check the email and try again." : undefined}>
+        <Field label="Your email" hint="We'll email you a link to sign in — no password to remember." error={state === "error" ? "That didn't work. Check the email and try again." : undefined}>
           <Input type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourchurch.org" />
         </Field>
         <Button type="submit" size="lg" disabled={state === "sending"} className="w-full">

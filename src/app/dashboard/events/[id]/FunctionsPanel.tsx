@@ -1,4 +1,3 @@
-import { NamedIcon } from "@/components/Icons";
 import { ALL_FUNCTION_TYPES, COMING_SOON, getFunctionDefinition } from "@/functions/registry";
 import type { Event, EventFunction } from "@/lib/events/service";
 import { koboToNairaInput } from "@/lib/money";
@@ -19,7 +18,10 @@ export function FunctionsPanel({
   const attached = new Map(functions.map((f) => [f.type, f]));
   return (
     <section>
-      <h2 className="heading text-3xl">What do people get?</h2>
+      <h2 className="font-serif text-3xl">
+        Pick what your event needs
+      </h2>
+      <p className="mt-2 text-slate">Tap one to add it. You can change or remove it any time before people start using it.</p>
       <div className="mt-6 space-y-3">
         {ALL_FUNCTION_TYPES.map((type) => {
           const def = getFunctionDefinition(type);
@@ -31,7 +33,7 @@ export function FunctionsPanel({
               hasBank={hasBank}
               label={def.label}
               description={def.description}
-              icon={def.icon}
+              emoji={def.emoji}
               initial={{
                 id: f?.id,
                 type,
@@ -44,12 +46,15 @@ export function FunctionsPanel({
             />
           );
         })}
-        <div className="flex flex-wrap items-center gap-2 pt-5">
-          <span className="text-sm text-slate">Coming soon</span>
+        <p className="pt-4 text-[0.95rem] font-medium text-slate">Coming soon</p>
+        <div className="grid gap-3 sm:grid-cols-2">
           {COMING_SOON.map((c) => (
-            <span key={c.label} title={c.description} className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-sm text-ink/70">
-              <NamedIcon name={c.icon} size={14} /> {c.label}
-            </span>
+            <div key={c.label} className="rounded-3xl bg-ink/[0.03] p-4 opacity-75">
+              <p className="font-semibold">
+                {c.emoji} {c.label}
+              </p>
+              <p className="text-sm text-slate">{c.description}</p>
+            </div>
           ))}
         </div>
       </div>
