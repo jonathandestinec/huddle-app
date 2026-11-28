@@ -8,9 +8,9 @@ import { pickerMode } from "./number-picker/config";
 import type { FunctionType, Gate } from "./types";
 
 const GATES: { value: Gate; label: string; hint: string }[] = [
-  { value: "free", label: "Everyone, free", hint: "Anyone with the link." },
-  { value: "paid", label: "People who pay", hint: "They pay with card or transfer." },
-  { value: "code", label: "People with a code", hint: "You share a secret code." },
+  { value: "free", label: "Everyone, free", hint: "Anyone with the link" },
+  { value: "paid", label: "People who pay", hint: "Card or transfer" },
+  { value: "code", label: "People with a code", hint: "A code you share" },
 ];
 
 export type EditorFunction = {
@@ -73,7 +73,7 @@ export function FunctionEditor({
       first.
     </>
   ) : anonymous ? (
-    "Not with fully anonymous picking — Paystack needs an email. Choose “Email only” instead."
+    "Needs an email. Choose “Email only”."
   ) : undefined;
 
   return (
@@ -100,12 +100,12 @@ export function FunctionEditor({
         />
       </div>
       {gate === "paid" && (
-        <Field label="Price (₦)" hint="Huddle keeps 5%. Paystack's small fee comes out of your share.">
+        <Field label="Price (₦)" hint="Huddle keeps 5%, plus Paystack’s fee.">
           <Input inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="1,000" />
         </Field>
       )}
       {gate === "code" && (
-        <Field label="Access code" hint={initial.hasCode ? "Leave empty to keep the current code." : "At least 4 letters or numbers. Share it with your members."}>
+        <Field label="Access code" hint={initial.hasCode ? "Leave empty to keep it." : "At least 4 letters or numbers."}>
           <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder={initial.hasCode ? "••••••" : "GRACE2026"} />
         </Field>
       )}
