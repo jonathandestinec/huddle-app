@@ -5,7 +5,7 @@ import { cx } from "../styles";
 /* The receipt, as a calculator: pick what you're charging for and the price; the 5% and your share update live. */
 
 const days = [
-  { day: "SAT", tone: "bg-huddle-yellow", item: "Number at the clinic" },
+  { day: "SAT", tone: "bg-huddle-yellow", item: "Number 47" },
   { day: "SUN", tone: "bg-huddle-lilac", item: "Recording access" },
   { day: "MON", tone: "bg-huddle-pink", item: "Slides and notes" },
 ] as const;
@@ -66,11 +66,13 @@ export function Receipt() {
           <dd>{price === 0 ? "₦0" : `−${naira(fee)}`}</dd>
         </div>
         <div className="flex justify-between border-t border-line pt-2.5">
-          <dt>To the host’s bank</dt>
+          <dt>To the host, before Paystack’s fee</dt>
           <dd className="font-medium">{naira(price - fee)}</dd>
         </div>
       </dl>
-      {price === 0 && <p className="-mt-2 text-sm text-slate">Free events stay free. No fee, no bank account needed.</p>}
+      <p className="-mt-2 text-sm text-slate">
+        {price === 0 ? "Free events stay free. No fee, no bank account needed." : "Paystack’s processing fee also comes out of the host’s share."}
+      </p>
     </article>
   );
 }

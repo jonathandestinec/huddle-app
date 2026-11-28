@@ -38,7 +38,7 @@ export const StubIcon = (p: P) => (
   </Icon>
 );
 
-/** Missed it: play. */
+/** Recordings: play. */
 export const PlayIcon = (p: P) => (
   <Icon {...p}>
     <circle cx="12" cy="12" r="9" />

@@ -1,6 +1,6 @@
 ---
 name: Huddle
-description: Seats, numbers and recordings for churches, owambes and community days.
+description: Seats, numbers and recordings for churches and community events.
 version: v4 "playful objects" (Nov 2026)
 source: Design canvas "Huddle brand v4"
 colors:
@@ -101,7 +101,7 @@ The canopy: one scallop is one seat. It sits in a round tile: white by default, 
 
 ## Icons
 
-1.7px line, rounded caps and joins, drawn from things in the room: canopy (hosts), ticket stub (guests), play (missed it), naira note (pricing), chair (seat), card (number), bell (calling), link.
+1.7px line, rounded caps and joins, drawn from everyday objects: canopy (hosts), ticket stub (guests), play (recordings), naira note (pricing), chair (seat), card (number), bell (calling), link.
 
 ## Components
 
@@ -114,4 +114,4 @@ The canopy: one scallop is one seat. It sits in a round tile: white by default, 
 
 ## Writing
 
-Warm, plain, specific to the room (ushers, aunties, the cousin filming at the back). Never claim what the product doesn't do: seats are capacity-based (no seat map or held rows), the fee is 5%, payments are in naira through Paystack. Example content in visuals ("now calling 41") is illustrative, never presented as a real customer, quote or statistic.
+Plain and friendly, the way you’d explain it to someone at church. No slang or culture-specific references that only some readers would get, and no forced scene-setting. Never claim what the product doesn't do: seats are capacity-based (no seat map or held rows), the fee is 5%, payments are in naira through Paystack. Example content in visuals ("now calling 41") is illustrative, never presented as a real customer, quote or statistic.

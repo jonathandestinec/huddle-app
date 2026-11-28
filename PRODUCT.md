@@ -41,7 +41,7 @@ Huddle does not host video. It runs alongside the meeting people already use (Zo
 ## Brand Commitments
 
 - Name: **Huddle**. Tagline: "Where organisations bring their people together."
-- Voice: warm and playful, in plain words for non-technical hosts, specific to the room (ushers, aunties, the cousin filming at the back).
+- Voice: plain and friendly, in everyday words for non-technical hosts. Avoid slang, culture-specific references and forced scene-setting; Huddle serves churches and community groups.
 - Identity: the v4 "playful objects" system (`DESIGN.md`). The mark is the canopy; the penguin mascot was retired in the v4 rebrand.
 - The homepage and app follow the "Huddle brand v4" design canvas; its layout and palette are authoritative. Its copy is followed except where it overstates the product (see `DESIGN.md`, Writing). `design/Desktop.png` is the superseded v1 Figma.
 - Built by The Watchers Channel & Vivant Enterprises.

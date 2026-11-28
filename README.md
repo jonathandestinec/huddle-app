@@ -1,6 +1,6 @@
 # huddle
 
-**Seats, numbers and recordings for churches, owambes and community days.** One link on the family WhatsApp. No app, no password.
+**Seats, numbers and recordings for churches and community events.** Share one link. No app to download, no password to remember.
 
 Huddle is a modular event platform for churches, community groups, teams and NGOs. Organisations create events, attach **Functions** from the Function Store, and earn from gated access — paid via Paystack, or unlocked with an access code.
 
