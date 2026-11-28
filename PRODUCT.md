@@ -41,8 +41,9 @@ Huddle does not host video. It runs alongside the meeting people already use (Zo
 ## Brand Commitments
 
 - Name: **Huddle**. Tagline: "Where organisations bring their people together."
-- Voice: warm and playful, in plain words for non-technical hosts. The penguin mascot is part of the character.
-- The marketing page follows the owner's Figma design (`design/Desktop.png`); its layout, copy and palette are authoritative for that page.
+- Voice: plain and friendly, in everyday words for non-technical hosts. Avoid slang, culture-specific references and forced scene-setting; Huddle serves churches and community groups.
+- Identity: the v4 "playful objects" system (`DESIGN.md`). The mark is the canopy; the penguin mascot was retired in the v4 rebrand.
+- The homepage and app follow the "Huddle brand v4" design canvas; its layout and palette are authoritative. Its copy is followed except where it overstates the product (see `DESIGN.md`, Writing). `design/Desktop.png` is the superseded v1 Figma.
 - Built by The Watchers Channel & Vivant Enterprises.
 
 ## Evidence on Hand
@@ -50,7 +51,7 @@ Huddle does not host video. It runs alongside the meeting people already use (Zo
 - No real testimonials, customer logos, usage numbers or case studies yet. Never invent customers, quotes, statistics or press.
 - The Watchers Channel is the first organisation, but is not confirmed as a public proof point.
 - Partner logos shown under "Huddle Supports" (Meet, Teams, Zoom, Stripe, PayPal, Google) are tools Huddle works alongside, not endorsements.
-- Landing assets: `public/landing/` (exported from Figma by the owner). Some design photos are still missing (phone-screen photo, chat avatars, the final Benefits photo).
+- Brand photos: `public/brand/` (from the v4 canvas). Share card: `src/app/opengraph-image.png`.
 
 ## Product Principles
 

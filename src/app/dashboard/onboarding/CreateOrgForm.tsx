@@ -63,7 +63,7 @@ export function CreateOrgForm() {
       <Field label="Logo (optional)" hint="PNG or JPG">
         <Input type="file" accept="image/png,image/jpeg" onChange={(e) => setLogo(e.target.files?.[0] ?? null)} />
       </Field>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <Button type="submit" disabled={pending || available === false} className="w-full">
         {pending ? "Creating…" : "Create organisation"}
       </Button>

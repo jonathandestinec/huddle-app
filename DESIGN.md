@@ -1,239 +1,117 @@
 ---
 name: Huddle
-description: Where organisations bring their people together.
+description: Seats, numbers and recordings for churches and community events.
+version: v4 "playful objects" (Nov 2026)
+source: Design canvas "Huddle brand v4" (claude.ai/artifact/8a9rNczdR62RNvYrCNowUp)
 colors:
   huddle-yellow: "#FEF16C"
-  huddle-yellow-deep: "#F7E544"
-  ink: "#1A1A1A"
-  paper: "#FFFFFF"
-  mist: "#EFEDE7"
-  slate: "#5F5A68"
-  huddle-purple: "#7160EE"
-  huddle-coral: "#ED6A5B"
-  note-yellow: "#F9EC84"
-  note-lilac: "#EBD2F9"
-  note-green: "#ABE69E"
-  note-blue: "#BEE1E3"
-  tile-cream: "#FBFAF8"
-  supports-cream: "#FFFBE6"
+  huddle-yellow-deep: "#F2DB2B"
+  huddle-yellow-soft: "#FFF6B0"
+  ink: "#141414"
+  paper: "#F6F6F3"
+  surface: "#FFFFFF"
+  mist: "#F1F1EC"
+  line: "#E6E6E1"
+  slate: "#5F625F"
+  faint: "#8A8D8A"
+  night: "#1E1F21"
+  night-raised: "#2A2B2D"
+  night-text: "#A9ABA6"
   danger: "#B4483C"
+  huddle-coral: "#FF8A5B"
+  huddle-pink: "#F7C6E8"
+  huddle-sky: "#B8DDFB"
+  huddle-lilac: "#CDBBFA"
 typography:
   display:
-    fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
-    fontSize: "4.75rem"
-    fontWeight: 400
-    lineHeight: 0.86
-    letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
-    fontSize: "4.5rem"
-    fontWeight: 400
-    lineHeight: 0.97
-  title:
-    fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
+    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(2.4rem, 5.4vw, 4.875rem)"
     fontWeight: 500
-    lineHeight: 1.1
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Host Grotesk"
+    fontSize: "clamp(2.35rem, 4.4vw, 4rem)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
   body:
-    fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.1875rem"
+    fontFamily: "Host Grotesk"
+    fontSize: "1rem–1.0625rem"
     fontWeight: 400
-    lineHeight: 1.26
+    lineHeight: 1.6
   label:
-    fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.3
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    letterSpacing: "0.08em"
+    textTransform: uppercase
+  numeral:
+    fontFamily: "Geist Mono"
+    fontWeight: 500
+    letterSpacing: "-0.03em"
 rounded:
   field: "16px"
-  card: "28px"
-  tile: "80px"
-  panel: "120px"
+  seat: "9–10px"
+  object: "28px"
+  photo: "32px"
+  panel: "40px"
   pill: "9999px"
-spacing:
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "48px"
-  section: "200px"
-components:
-  button-primary:
-    backgroundColor: "{colors.huddle-yellow}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 24px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.huddle-yellow-deep}"
-    textColor: "{colors.ink}"
-  button-outline:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 24px"
-    height: "48px"
-  button-outline-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  button-dark:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.pill}"
-    height: "48px"
-  input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    padding: "10px 16px"
-    height: "48px"
-  card:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.card}"
-    padding: "28px"
-  choice-selected:
-    backgroundColor: "rgb(254 241 108 / 0.2)"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-  chip-live:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.pill}"
-    padding: "4px 10px"
+shadows:
+  object: "0 20px 50px rgb(20 20 20 / 0.06)"
+  lift: "0 2px 4px rgb(20 20 20 / 0.04), 0 18px 40px -18px rgb(20 20 20 / 0.22)"
 ---
 
-# Design System: Huddle
+# Design System: Huddle v4, "playful objects"
 
-## Overview
+The day, as objects you can hold. A warm grey ground, white objects resting on it, one yellow signal, and a handful of pastel pills scattered like things left on a table after a service. The source of truth is the **Huddle brand v4** design canvas; this file is its implementation guide.
 
-**Creative North Star: "The Community Noticeboard"**
+## Implementation
 
-Huddle looks like the noticeboard in a church hall or community centre: sticky notes pinned at slight angles, hand-drawn doodles, a strip of bright yellow tape, and a programme you can read at a glance. It is warm, handmade and welcoming, built for organisers who are not technical and attendees who arrive on a phone from a WhatsApp link.
+- Tokens live in `src/app/globals.css` under `@theme` (Tailwind 4). Use the token classes (`bg-paper`, `text-slate`, `bg-huddle-coral`, `shadow-object`), never raw hexes.
+- Fonts load in `src/app/layout.tsx` via `next/font/google`: Host Grotesk (`--font-host-grotesk`, 400/500/600) and Geist Mono (`--font-geist-mono`, 500).
+- Utilities: `heading` (Host Grotesk 500, −3.5% tracking), `eyebrow` (mono caps label), `numeral` (mono tabular numbers).
+- The mark: `src/components/Mark.tsx` exports `Mark`, `MarkTile` and `Wordmark`. Icons: `src/components/Icons.tsx`.
+- Buttons, fields, cards: `src/components/ui.tsx` and `buttonClass()` in `src/components/styles.ts`.
+- Photos from the canvas: `public/brand/`. Share card: `src/app/opengraph-image.png` (rendered from the canvas's OG artboard).
 
-The marketing page is the loudest expression of the board: full-bleed coloured panels (purple, black, coral), tilted sticky notes, line illustrations, and big Instrument Serif headlines. The app (dashboard, event editor, host live, attendee pages) is the same world at rest: white paper, soft pill controls, yellow for the one thing to do, black used sparingly for what is selected or live. Expression lives in details there, not in volume.
+## Colour: one signal, five friends
 
-Everything is soft and friendly. Corners are generous, outlines are gentle, and nothing is sharp or clinical.
-
-**Key Characteristics:**
-- White paper ground with yellow as the single action colour and black as the anchor.
-- Instrument Serif for headlines, Urbanist for everything you read or press.
-- Pill buttons, big rounded cards and fields with clear but gentle outlines.
-- Hand-drawn line illustrations and doodles instead of icons in boxes.
-- Flat surfaces; depth only on things that truly float.
-
-## Colors
-
-One bright yellow, one black, white paper, and a small family of noticeboard pastels for the marketing page.
-
-### Primary
-- **Huddle Yellow** (`huddle-yellow`): the action colour. Primary buttons, the selected step number, the dot in a Live badge, picked numbers on the host grid, the highlighted calendar day. It marks what to do next.
-- **Pressed Yellow** (`huddle-yellow-deep`): hover and pressed state of anything yellow.
-
-### Secondary
-- **Noticeboard Purple** (`huddle-purple`): the "What is Huddle?" panel on the landing page.
-- **Pinboard Coral** (`huddle-coral`): the Benefits board on the landing page, ruled with white lines.
-
-### Tertiary
-- **Sticky Note Yellow, Lilac, Green, Blue** (`note-yellow`, `note-lilac`, `note-green`, `note-blue`): the four sticky notes. Note green also colours the chat "sent" bubble and the online dot.
-- **Cream Tile** (`tile-cream`): the soft tile behind each feature illustration.
-- **Supports Cream** (`supports-cream`): text and logos on the black "Huddle Supports" band.
-
-### Neutral
-- **Ink** (`ink`): text, outlines on landing components, selected tabs and badges, the Host it live card, dark marketing panels.
-- **Paper** (`paper`): every page background and card surface.
-- **Mist** (`mist`): one tone below paper. Tab tracks, secondary buttons in the app, quiet fields, the event-link box.
-- **Slate** (`slate`): secondary text, hints, dates.
-- **Danger** (`danger`): destructive actions and error text.
-
-### Named Rules
-**The One Yellow Job Rule.** Yellow marks the thing to do or the thing that is yours. If more than one or two yellow fills compete on an app screen, demote the extras to white or mist.
-
-**The Black Is Punctuation Rule.** In the app, black appears in small, deliberate places: text, the selected tab, Live and Added badges, the radio dot, one dark feature card. It never becomes a page background or a border on everything.
+- **Huddle Yellow** means "now" or "yours": the main button, the live dot, a reserved seat, your number, your turn. If two yellow fills compete on one screen, demote one.
+- **Ground** (`paper`, #F6F6F3) is every page background. **Surface** (white) is every object on it: cards, fields, the nav pill.
+- **Ink** (#141414) for text and dark objects (Host Live, the door screen, the hosts panel). Dark objects use `night`/`night-raised` inside them.
+- **Slate** for secondary text. **Faint** only for the softened second line of a large headline (24px+; it fails contrast at body size).
+- **Pastels** (coral, pink, sky, lilac) live only on pills and small objects, never behind a headline or as a page background.
 
 ## Typography
 
-**Display Font:** Instrument Serif (with Georgia)
-**Body Font:** Urbanist (with system sans-serif)
-**Widget Font:** Inter, only inside the landing page's date picker, as drawn in the Figma.
+- **Host Grotesk** for everything you read. Headlines are medium weight with tight tracking (−4%), sentence case, often in two tones: the statement in ink, the aside in faint ("We never hold / your money.").
+- **Geist Mono** for seats, numbers, times, prices and pills: caps with +5–8% tracking for labels, tight tracking for big numerals.
+- No serif, no italics for emphasis (use the faint second tone), no emoji.
 
-**Character:** A slightly condensed, editorial serif for headlines paired with a round geometric sans for reading and controls. The serif carries the warmth of a printed programme; the sans keeps forms and buttons plain and legible.
+## Shapes and depth
 
-### Hierarchy
-- **Display** (Instrument Serif 400, 76px, leading 0.86): the hero headline. Italic is used for one word ("monetize"); a grey (#656565) word may soften the end of a line.
-- **Headline** (Instrument Serif 400, 64–72px, leading ~0.97): section titles ("What is Huddle?", "Features", "How It Works") and app page titles at smaller sizes (40–48px).
-- **Title** (Urbanist 500, 32–48px, leading 1.1): step titles and card headings.
-- **Body** (Urbanist 400, 17–20px, leading 24px): paragraphs and descriptions, kept to about 370–600px measure.
-- **Label** (Urbanist 600, 12–14px): badges, small meta text. Sentence case, never tracked capitals.
+- Pills for buttons, chips and badges. Fields 16px. Objects (cards) 28px. Photos 32px. Big panels 40px.
+- Objects rest on the ground with the soft `shadow-object`. Only things that float over the page (sticky save bar, sheets, menus) take `shadow-lift`.
+- Scattered pills may rotate ±4–14° on marketing surfaces. App UI stays straight.
 
-### Named Rules
-**The Serif Speaks Once Rule.** Each block has one serif headline. Body, labels and buttons are always Urbanist.
+## The mark
 
-## Layout
+The canopy: one scallop is one seat. It sits in a round tile: white by default, yellow when it's your turn (success states), ink with a yellow mark for dark moments. The wordmark is lowercase "huddle" in Host Grotesk 500 at −4.5% tracking. The penguin is retired.
 
-The marketing page is built on a 1280px content width. Coloured panels span the full width with very large rounded corners; text inside sits on a 133px inner margin. Sections are separated by generous vertical space (roughly 150–450px on desktop). Feature rows alternate a 551px illustration tile with a 370px text column. The exact Figma layout applies from 1280px up; below that, sections stack into a single column with smaller type, and section links move into a menu.
+## Icons
 
-The app uses a 1024px (max-w-5xl) container with a 16px phone gutter, one column per step in the event editor, and a sticky step bar. Controls are at least 48px tall.
-
-## Elevation & Depth
-
-Flat by default. Surfaces are separated by white-on-white with a light outline, or by a tone step to mist, never by resting shadows. Shadows appear only on things that float over the page: the sticky save bar, sheets and menus.
-
-### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 2px 4px rgb(26 26 26 / 0.04), 0 18px 40px -18px rgb(26 26 26 / 0.2)`): floating bars, sheets and the mobile menu.
-
-### Named Rules
-**The Pinned, Not Floating Rule.** Things on the board sit flat on it. Only things you can move or dismiss get a shadow.
-
-## Shapes
-
-Generous, rounded, friendly. Pills for buttons and badges; 16px for fields and choice cards; 28px for app cards; 40px for illustration frames; 80px for feature tiles; 110–120px for the large marketing panels. Sticky notes are the exception: square-cornered paper, rotated about ±10°, pinned with a push pin. Illustrations are hand-drawn line art with rounded stroke ends.
+1.7px line, rounded caps and joins, drawn from everyday objects: canopy (hosts), ticket stub (guests), play (recordings), naira note (pricing), chair (seat), card (number), bell (calling), link.
 
 ## Components
 
-### Buttons
-- **Shape:** fully rounded pill, 44–50px tall.
-- **Primary:** Huddle Yellow fill, ink text, Urbanist 500–600. Hover deepens the yellow; press scales to 0.97.
-- **Outline:** white with a 1px ink outline on the landing page; fills ink with white text on hover.
-- **Secondary (app):** white with a gentle 1.5px outline at 20% ink.
-- **Dark:** ink fill, white text; used rarely (for example on the yellow full-screen host view).
-- **Focus:** a 4px soft ring, never the browser default.
+- **Buttons:** `primary` yellow (the one thing to do), `dark` ink with yellow text (the strong alternative; hero CTA, success screens), `secondary` white with a hairline, `quiet` mist fill inside white cards, `ghost`, `danger`. All ≥48px tall, medium weight; press scales to 0.97; focus is a soft 4px ring.
+- **Fields:** white, 1.5px outline at 20% ink, 16px corners, 48px tall; focus darkens the outline and adds a yellow ring.
+- **Objects / cards:** white, 28px, `shadow-object`. Selected: yellow tint with an ink outline.
+- **Status pills:** mono caps. Live is ink with a yellow dot; Draft and Ended are mist.
+- **Number track:** a dark pill with the called number and your number as yellow and grey discs, joined by a bar.
+- **Host Live full screen:** the door screen. Ink background, the called number huge in yellow Geist Mono.
 
-### Chips and badges
-- **Live:** ink pill, white text, small yellow dot.
-- **Added:** ink pill, white text, "✓ Added · Free".
-- **Draft / Ended:** mist pill.
-- **Feature chips (landing):** white outline pills on black; the first one yellow and tilted.
+## Writing
 
-### Cards / Containers
-- **Corner Style:** 28px in the app.
-- **Background:** paper, with a light 12% ink outline.
-- **Selected / Added:** faint yellow tint (Huddle Yellow at 20%) with an 80% ink outline.
-- **Internal Padding:** 20–28px.
-
-### Inputs / Fields
-- **Style:** white, 1.5px outline at 25% ink, 16px corners, 48px tall.
-- **Hover:** outline darkens to 40%.
-- **Focus:** outline goes near-black with a soft yellow ring.
-- **Error:** danger-coloured message under the field.
-
-### Navigation
-- **Landing:** wordmark with the two-bar logo mark, four text links with an underline that draws in on hover, yellow "Join The Huddle" pill. Below 1280px, links move into a black rounded menu.
-- **App:** sticky white bar with the penguin, org name, Events and Payouts links, sound toggle, and a black account circle with a yellow initial. Event steps sit in a mist track; the selected step is an ink pill with a yellow number.
-
-### Sticky note (signature)
-A square, slightly rotated note in one of the four note colours, with a line illustration, an Urbanist 700 title and a short body line, pinned by a push pin over a red pin hole. Used on the coral Benefits board.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** keep yellow for the main action and for "yours / selected" highlights.
-- **Do** use Instrument Serif for headlines only and Urbanist for everything else.
-- **Do** give fields a visible outline (1.5px at 25% ink) so they read as inputs at a glance.
-- **Do** mark selected cards and choices with the faint yellow tint and ink outline together.
-- **Do** use hand-drawn line illustrations from `public/landing/` for decoration.
-
-### Don't:
-- **Don't** use purple, lilac or sky as accents in the app; they belong to the marketing page.
-- **Don't** add shadows, gradients or glass blur to resting surfaces.
-- **Don't** make black heavy in the app: no black page backgrounds or thick black borders everywhere.
-- **Don't** use tracked uppercase labels or emoji in coloured squares as icons.
-- **Don't** invent customers, testimonials or statistics in any visual.
+Plain and friendly, the way you’d explain it to someone at church. No slang or culture-specific references that only some readers would get, and no forced scene-setting. Never claim what the product doesn't do: seats are capacity-based (no seat map or held rows), the fee is 5%, payments are in naira through Paystack. Example content in visuals ("now calling 41") is illustrative, never presented as a real customer, quote or statistic.

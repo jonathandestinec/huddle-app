@@ -13,7 +13,7 @@ import { hasEntitlement } from "@/lib/gating/access";
 
 async function renderCard(f: EventFunction, event: Event, viewer: SessionUser | null) {
   const def = getFunctionDefinition(f.type);
-  const shell = { id: f.id, label: def.label, emoji: def.emoji, gate: f.gate, priceKobo: f.priceKobo };
+  const shell = { id: f.id, label: def.label, icon: def.icon, gate: f.gate, priceKobo: f.priceKobo };
   const unlocked = viewer ? await hasEntitlement(viewer.id, f.id) : false;
   const ended = event.status === "ended";
 
