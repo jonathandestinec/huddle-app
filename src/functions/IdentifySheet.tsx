@@ -61,7 +61,7 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
     <IdentityContext.Provider value={{ signedIn, ensureIdentity }}>
       {children}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center" onClick={() => close(false)}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center" onClick={() => close(false)}>
           <div
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md animate-[sheet-in_220ms_cubic-bezier(0.32,0.72,0,1)] rounded-t-3xl bg-paper p-6 pb-10 sm:rounded-3xl sm:pb-6"

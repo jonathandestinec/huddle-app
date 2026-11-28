@@ -55,7 +55,7 @@ export function SeatDemo() {
               playSound("pop");
               setMineAt(taken);
             }}
-            className="min-h-12 rounded-full bg-huddle-yellow px-6 font-medium transition-transform active:scale-95 [@media(hover:hover)]:hover:bg-huddle-yellow-deep"
+            className="min-h-12 rounded-full bg-ink px-6 font-medium text-paper transition-transform active:scale-95 [@media(hover:hover)]:hover:bg-ink/85"
           >
             Save my seat
           </button>
@@ -66,7 +66,7 @@ export function SeatDemo() {
               setTaken(5);
               setMineAt(null);
             }}
-            className="min-h-12 rounded-full bg-mist px-6 font-medium [@media(hover:hover)]:hover:bg-[#e8e8e2]"
+            className="min-h-12 rounded-full bg-mist px-6 font-medium [@media(hover:hover)]:hover:bg-ink/[0.08]"
           >
             Again
           </button>

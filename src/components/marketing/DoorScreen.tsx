@@ -13,13 +13,13 @@ export function DoorScreen() {
   const next = Array.from({ length: Math.min(3, waiting) }, (_, i) => called + 1 + i);
 
   return (
-    <div className="flex flex-col gap-6 rounded-[28px] bg-night p-8">
+    <div className="flex flex-col gap-6 rounded-[28px] bg-night p-8 text-on-night">
       <div className="flex justify-between text-sm text-night-text">
         <span>Sunday service</span>
         <span className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-huddle-yellow opacity-60 motion-reduce:hidden" />
-            <span className="relative h-2 w-2 rounded-full bg-huddle-yellow" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+            <span className="relative h-2 w-2 rounded-full bg-accent" />
           </span>
           Live
         </span>
@@ -27,7 +27,7 @@ export function DoorScreen() {
       <div className="flex items-baseline gap-[18px]" aria-live="polite">
         <span
           key={called}
-          className="numeral animate-[sheet-in_350ms_var(--ease-drawer)] text-[clamp(5.5rem,10vw,8.75rem)] leading-[0.85] tracking-[-0.04em] text-huddle-yellow"
+          className="numeral animate-[sheet-in_350ms_var(--ease-drawer)] text-[clamp(5.5rem,10vw,8.75rem)] leading-[0.85] tracking-[-0.03em] text-on-night"
         >
           {called}
         </span>
@@ -49,7 +49,7 @@ export function DoorScreen() {
             playSound("ding");
             setCalled((n) => n + 1);
           }}
-          className="min-h-12 flex-1 rounded-full bg-huddle-yellow px-5 font-medium text-ink transition-transform active:scale-[0.97] disabled:opacity-40 [@media(hover:hover)]:hover:bg-huddle-yellow-deep"
+          className="min-h-12 flex-1 rounded-full bg-on-night px-5 font-medium text-night transition-transform active:scale-[0.97] disabled:opacity-40 [@media(hover:hover)]:hover:bg-on-night/85"
         >
           {waiting === 0 ? "Everyone’s been called" : "Call next number"}
         </button>
@@ -57,7 +57,7 @@ export function DoorScreen() {
           <button
             type="button"
             onClick={() => setCalled((n) => (waiting === 0 ? FIRST : n - 1))}
-            className="min-h-12 rounded-full bg-night-raised px-5 font-medium text-paper [@media(hover:hover)]:hover:bg-[#35363a]"
+            className="min-h-12 rounded-full bg-night-raised px-5 font-medium text-on-night [@media(hover:hover)]:hover:bg-on-night/15"
           >
             {waiting === 0 ? "Start over" : "Undo"}
           </button>

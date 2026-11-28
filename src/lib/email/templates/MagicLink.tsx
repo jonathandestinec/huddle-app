@@ -17,7 +17,7 @@ export function MagicLinkEmail({ url }: { url: string }) {
         <Text style={{ ...text.small, color: colors.ink }}>This link works once and expires in 5 minutes.</Text>
         <Text style={{ ...text.small, marginTop: 6 }}>
           Button not working? Paste this into your browser:{" "}
-          <Link href={url} style={{ color: colors.ink, fontFamily: fonts.mono, fontSize: 12, wordBreak: "break-all" }}>
+          <Link href={url} style={{ color: colors.ink, fontFamily: fonts.sans, fontSize: 12, wordBreak: "break-all" }}>
             {url}
           </Link>
         </Text>

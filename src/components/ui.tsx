@@ -90,7 +90,7 @@ export function Choice<T extends string>({
             )}
           >
             <span className="flex items-center gap-2 font-medium">
-              <span className={cx("h-4 w-4 rounded-full border transition-colors duration-200", on ? "border-ink bg-ink shadow-[inset_0_0_0_3.5px_#fff6b0]" : "border-ink/25")} />
+              <span className={cx("h-4 w-4 rounded-full border transition-colors duration-200", on ? "border-ink bg-ink shadow-[inset_0_0_0_3.5px_var(--surface)]" : "border-ink/25")} />
               {o.label}
             </span>
             {(o.disabled ? o.disabledHint : o.hint) && <span className="mt-0.5 pl-6 text-sm text-slate">{o.disabled ? o.disabledHint : o.hint}</span>}
@@ -106,7 +106,7 @@ export function StatusPill({ status }: { status: "draft" | "published" | "ended"
   const [label, cls] = map[status];
   return (
     <span className={cx("eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 !text-[0.7rem]", cls)}>
-      {status === "published" && <span className="h-1.5 w-1.5 rounded-full bg-huddle-yellow" />}
+      {status === "published" && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
       {label}
     </span>
   );

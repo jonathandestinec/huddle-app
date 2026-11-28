@@ -31,7 +31,7 @@ export function MarkTile({
         "inline-flex shrink-0 items-center justify-center rounded-full",
         tone === "white" && "bg-surface text-ink ring-1 ring-line",
         tone === "yellow" && "bg-huddle-yellow text-ink",
-        tone === "ink" && "bg-ink text-huddle-yellow",
+        tone === "ink" && "bg-ink text-paper",
         className,
       )}
       style={{ width: size, height: size }}
@@ -44,7 +44,7 @@ export function MarkTile({
 /** Mark plus the lowercase wordmark. */
 export function Wordmark({ size = 28, className }: { size?: number; className?: string }) {
   return (
-    <span className={cx("inline-flex items-center gap-[0.4em] font-medium tracking-[-0.045em]", className)} style={{ fontSize: size }}>
+    <span className={cx("inline-flex items-center gap-[0.4em] font-serif font-normal tracking-[-0.02em]", className)} style={{ fontSize: size }}>
       <Mark size={Math.round(size * 1.4)} />
       huddle
     </span>

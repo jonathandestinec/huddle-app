@@ -31,7 +31,7 @@ export default async function EventsPage() {
       {!org.paystackSubaccountCode && (
         <Link
           href="/dashboard/onboarding/bank"
-          className="flex items-center gap-4 rounded-full bg-mist px-5 py-3.5 transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#e8e8e2]"
+          className="flex items-center gap-4 rounded-full bg-mist px-5 py-3.5 transition-colors duration-200 [@media(hover:hover)]:hover:bg-ink/[0.08]"
         >
           <span className="font-medium">Add your bank to charge for things</span>
           <span className="ml-auto text-slate" aria-hidden>

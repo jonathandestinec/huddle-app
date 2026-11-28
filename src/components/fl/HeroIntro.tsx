@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { FramedLink } from "./FramedLink";
 
 /*
  * Hero, after reference 1.
@@ -92,9 +92,9 @@ export function HeroIntro() {
           Seats, numbers and recordings for churches and communities.
         </motion.p>
         <motion.div className="mt-8 flex items-center gap-5 text-[0.88rem]" {...line(3)}>
-          <Link href="/login" className="flex h-10 items-center rounded-full bg-[var(--fl-pill-bg)] px-5 font-medium text-[var(--fl-pill-fg)] transition-transform active:scale-[0.97]">
+          <FramedLink href="/login" className="flex h-10 items-center rounded-full bg-[var(--fl-pill-bg)] px-5 font-medium text-[var(--fl-pill-fg)] transition-transform active:scale-[0.97]">
             Start an event
-          </Link>
+          </FramedLink>
           <a href="#how" className="group flex items-center gap-1.5">
             See how it works
             <span aria-hidden="true" className="text-[var(--fl-accent)] transition-transform duration-300 group-hover:translate-x-1">

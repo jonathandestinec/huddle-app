@@ -61,7 +61,7 @@ export function RecordingPlayer() {
             if (t >= LENGTH) setT(0);
             setPlaying((p) => !p);
           }}
-          className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-ink transition-transform active:scale-95"
+          className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#141312] transition-transform active:scale-95"
         >
           {playing ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

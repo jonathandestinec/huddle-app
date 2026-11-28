@@ -42,12 +42,12 @@ export function AccessEmail({
       </P>
 
       {hasNumber && (
-        <Section style={{ marginTop: 26, backgroundColor: colors.yellow, borderRadius: 24, padding: "24px 26px" }}>
-          <Text style={{ ...text.eyebrow, color: colors.ink }}>Your number · {functionLabel}</Text>
-          <Text style={{ margin: "6px 0 0", fontFamily: fonts.mono, fontSize: 96, lineHeight: "92px", fontWeight: 500, letterSpacing: "-0.04em", color: colors.ink }}>
+        <Section style={{ marginTop: 26, backgroundColor: colors.ink, borderRadius: 20, padding: "24px 26px" }}>
+          <Text style={{ ...text.eyebrow, color: "#A6A198" }}>Your number · {functionLabel}</Text>
+          <Text style={{ margin: "6px 0 0", fontFamily: fonts.mono, fontSize: 104, lineHeight: "100px", fontWeight: 400, letterSpacing: "-0.03em", color: colors.onInk }}>
             {number}
           </Text>
-          <Text style={{ ...text.small, color: colors.ink, marginTop: 12 }}>Open the event page on the day. It lights up the moment your number is called.</Text>
+          <Text style={{ ...text.small, color: "#A6A198", marginTop: 12 }}>Open the event page on the day. It lights up the moment your number is called.</Text>
         </Section>
       )}
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "../Mark";
+import { FramedLink } from "./FramedLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 /*
@@ -49,11 +50,17 @@ export function FlNav() {
           <motion.div layout="position" transition={spring} className="flex items-center gap-1 sm:gap-2">
             {!compact && (
               <div className="hidden items-center gap-7 pr-4 text-[0.82rem] text-[var(--fl-muted)] md:flex">
-                {links.map((l) => (
-                  <Link key={l.label} href={l.href} className="transition-colors hover:text-[var(--fl-fg)]">
-                    {l.label}
-                  </Link>
-                ))}
+                {links.map((l) =>
+                  l.href === "/login" ? (
+                    <FramedLink key={l.label} href={l.href} className="transition-colors hover:text-[var(--fl-fg)]">
+                      {l.label}
+                    </FramedLink>
+                  ) : (
+                    <Link key={l.label} href={l.href} className="transition-colors hover:text-[var(--fl-fg)]">
+                      {l.label}
+                    </Link>
+                  ),
+                )}
               </div>
             )}
             {!compact && <ThemeToggle className="hidden md:flex" />}
@@ -70,12 +77,12 @@ export function FlNav() {
                 <span className="block h-px w-3.5 bg-current" />
               </span>
             </button>
-            <Link
+            <FramedLink
               href="/login"
               className="flex h-9 items-center rounded-full bg-[var(--fl-pill-bg)] px-4 text-[0.82rem] font-medium text-[var(--fl-pill-fg)] transition-transform active:scale-[0.97]"
             >
               Start an event
-            </Link>
+            </FramedLink>
           </motion.div>
         </motion.nav>
       </header>

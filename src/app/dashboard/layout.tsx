@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MarkTile } from "@/components/Mark";
 import { SoundToggle } from "@/components/SoundToggle";
+import { ThemeToggle } from "@/components/fl/ThemeToggle";
 import { requireUser } from "@/lib/auth/session";
 import { getMyOrganisations } from "@/lib/orgs/service";
 import { SignOutButton } from "./SignOutButton";
@@ -30,6 +31,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
                 </Link>
               </>
             )}
+            <ThemeToggle />
             <SoundToggle />
             <SignOutButton email={user.email} />
           </nav>
