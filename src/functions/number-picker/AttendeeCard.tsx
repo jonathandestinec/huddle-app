@@ -78,7 +78,7 @@ export function NumberPickerCard({
     setMessage(undefined);
     if (anonNeedsCode && !code.trim()) {
       playSound("bonk");
-      setMessage("Enter the code first, then tap a number.");
+      setMessage("Type the access code first, then tap your number.");
       return;
     }
     // Named pickers: ask who they are OUTSIDE the transition — React holds transition state
@@ -113,9 +113,9 @@ export function NumberPickerCard({
         : fn.gate === "paid" && fn.priceKobo && !unlocked
           ? `Tap a free number to claim it for ${formatNaira(fn.priceKobo)}.`
           : anonymous
-            ? "Tap a free number. No name needed."
+            ? "Tap a free number — no name needed. One number per phone."
             : emailOnly
-              ? "Tap a free number. Only your email is needed."
+              ? "Tap a free number. We only ask for your email — the host never sees who picked which."
             : "Tap a free number to make it yours.";
 
   const total = state.max - state.min + 1;
@@ -140,9 +140,9 @@ export function NumberPickerCard({
           aria-live="polite"
         >
           <p className="text-xs font-bold uppercase tracking-[0.18em] opacity-70">{isCalled ? "It's your turn" : "Your number"}</p>
-          <p className="numeral mt-1 text-[5.5rem] leading-none">{mine}</p>
+          <p className="mt-1 font-serif text-[5.5rem] leading-none tabular-nums">{mine}</p>
           <p className="mx-auto mt-3 max-w-[16rem] text-sm opacity-80">
-            {isCalled ? "The host just called your number." : "Keep this page open. It lights up when it’s your turn."}
+            {isCalled ? "The host just called your number. 🎉" : "Keep this page open — it lights up when your number is called."}
           </p>
         </div>
         {state.called != null && !isCalled && (
@@ -165,7 +165,7 @@ export function NumberPickerCard({
         {state.called != null && (
           <div className="rounded-2xl bg-ink p-4 text-center text-paper">
             <p className="text-xs uppercase tracking-wide opacity-70">Now calling</p>
-            <p className="numeral text-5xl">{state.called}</p>
+            <p className="font-serif text-5xl">#{state.called}</p>
           </div>
         )}
         <div className="flex items-baseline justify-between gap-3">
@@ -186,7 +186,7 @@ export function NumberPickerCard({
           </label>
         )}
         {message && (
-          <p role="alert" className="rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-danger">
+          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 font-medium text-red-800">
             {message}
           </p>
         )}

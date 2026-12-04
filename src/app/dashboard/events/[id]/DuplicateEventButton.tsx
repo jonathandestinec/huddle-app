@@ -49,7 +49,7 @@ export function DuplicateEventButton({
         {pending ? "Copying…" : label}
       </Button>
       {error && (
-        <span role="alert" className="text-sm font-medium text-danger">
+        <span role="alert" className="text-sm font-medium text-[#b4483c]">
           {error}
         </span>
       )}

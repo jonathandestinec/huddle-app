@@ -68,13 +68,6 @@ export function playSound(name: SoundName) {
   if (readMuted()) return;
   const a = audio();
   if (!a) return;
-  // Sounds are a nicety: if a browser's audio engine refuses a call, stay silent rather than break the page.
-  try {
-    play(a, name);
-  } catch {}
-}
-
-function play(a: AudioContext, name: SoundName) {
   switch (name) {
     case "tap":
       return tone(a, { type: "triangle", from: 900, to: 620, dur: 0.045, gain: 0.05 });

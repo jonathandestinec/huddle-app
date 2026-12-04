@@ -1,6 +1,6 @@
-# huddle
+# 🐧 Huddle
 
-**Seats, numbers and recordings for churches and community events.** Share one link. No app to download, no password to remember.
+**Where organisations bring their people together.**
 
 Huddle is a modular event platform for churches, community groups, teams and NGOs. Organisations create events, attach **Functions** from the Function Store, and earn from gated access — paid via Paystack, or unlocked with an access code.
 
@@ -37,8 +37,6 @@ npm run test:e2e    # Playwright end-to-end flow
 ```
 
 ## Docs
-
-- Design system (v4): [`DESIGN.md`](DESIGN.md)
 
 - Design spec: [`docs/superpowers/specs/2026-11-11-huddle-v1-design.md`](docs/superpowers/specs/2026-11-11-huddle-v1-design.md)
 - Implementation plan: [`docs/superpowers/plans/2026-11-12-huddle-v1.md`](docs/superpowers/plans/2026-11-12-huddle-v1.md)

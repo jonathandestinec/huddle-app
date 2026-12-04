@@ -1,10 +1,9 @@
 "use client";
-import { LockIcon, NamedIcon, type IconName } from "@/components/Icons";
 import { AttendeeShell, type ShellFunction } from "../AttendeeShell";
 import type { ContentListItem } from "./logic";
 
-const icon = (it: ContentListItem): IconName =>
-  it.kind === "link" ? "link" : it.mime?.startsWith("audio") ? "headphones" : it.mime?.startsWith("video") ? "video" : it.mime?.startsWith("image") ? "image" : "file";
+const icon = (it: ContentListItem) =>
+  it.kind === "link" ? "🔗" : it.mime?.startsWith("audio") ? "🎧" : it.mime?.startsWith("video") ? "🎬" : it.mime?.startsWith("image") ? "🖼️" : "📄";
 
 export function ExtraContentCard({ fn, unlocked, items }: { fn: ShellFunction; unlocked: boolean; items: ContentListItem[] }) {
   const list = (
@@ -16,15 +15,15 @@ export function ExtraContentCard({ fn, unlocked, items }: { fn: ShellFunction; u
               href={it.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 transition-colors [@media(hover:hover)]:hover:bg-huddle-yellow"
+              className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 transition-colors hover:bg-huddle-yellow/40"
             >
-              <NamedIcon name={icon(it)} size={20} />
+              <span>{icon(it)}</span>
               <span className="flex-1 font-medium">{it.title}</span>
               <span className="text-sm text-slate">{it.kind === "link" ? "Open" : "View"} →</span>
             </a>
           ) : (
             <div className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-slate">
-              <LockIcon size={20} />
+              <span>🔒</span>
               <span className="flex-1">{it.title}</span>
             </div>
           )}
