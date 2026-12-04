@@ -61,15 +61,17 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
     <IdentityContext.Provider value={{ signedIn, ensureIdentity }}>
       {children}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)] sm:items-center" onClick={() => close(false)}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center" onClick={() => close(false)}>
           <div
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md animate-[sheet-in_220ms_cubic-bezier(0.32,0.72,0,1)] rounded-t-3xl bg-paper p-6 pb-10 sm:rounded-3xl sm:pb-6"
           >
             {sent ? (
               <div className="text-center">
-                <p className="heading text-3xl">Welcome back</p>
-                <p className="mt-2 text-slate">We emailed {email} a link. Tap it to carry on.</p>
+                <p className="font-serif text-3xl">Welcome back 👋</p>
+                <p className="mt-2 text-slate">
+                  We&apos;ve seen {email} before, so we emailed you a link to continue. Tap it and you&apos;ll come right back here.
+                </p>
                 <Button variant="secondary" className="mt-6" onClick={() => close(false)}>
                   Close
                 </Button>
@@ -77,9 +79,9 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
             ) : (
               <form onSubmit={submit} className="space-y-4">
                 <div>
-                  <p className="heading text-3xl">Who&apos;s joining?</p>
+                  <p className="font-serif text-3xl">Who&apos;s joining?</p>
                   <p className="text-sm text-slate">
-                    {emailOnly ? "Just your email. The host won’t see it." : "No password needed."}
+                    {emailOnly ? "Just your email — no password. The host never sees it or who picked which number." : "Just your name and email — no password."}
                   </p>
                 </div>
                 {!emailOnly && (
@@ -87,7 +89,7 @@ export function IdentityProvider({ signedIn: initial, callbackPath, children }: 
                     <Input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
                   </Field>
                 )}
-                <Field label="Email" error={error}>
+                <Field label="Email" hint={emailOnly ? "Used for your receipt and payment only." : undefined} error={error}>
                   <Input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </Field>
                 <Button type="submit" disabled={pending} className="w-full">

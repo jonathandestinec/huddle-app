@@ -1,5 +1,4 @@
 "use client";
-import { NamedIcon, type IconName } from "@/components/Icons";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button, Input } from "@/components/ui";
@@ -9,7 +8,7 @@ import { playSound } from "@/lib/sound";
 import { useIdentity } from "./IdentifySheet";
 import type { Gate } from "./types";
 
-export type ShellFunction = { id: string; label: string; icon: IconName; gate: Gate; priceKobo: number | null };
+export type ShellFunction = { id: string; label: string; emoji: string; gate: Gate; priceKobo: number | null };
 type ActionResult = { ok: true } | { ok: false; error: string };
 
 /**
@@ -69,17 +68,17 @@ export function AttendeeShell({
     : fn.gate === "paid" && fn.priceKobo
       ? formatNaira(fn.priceKobo)
       : fn.gate === "code"
-        ? "Access code"
+        ? "🔒 Code"
         : "Free";
 
   return (
-    <section className="rounded-[28px] bg-surface shadow-object p-5">
+    <section className="rounded-[28px] border border-ink/[0.12] bg-surface p-5">
       <header className="flex items-center gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-huddle-yellow text-ink">
-          <NamedIcon name={fn.icon} size={22} />
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-huddle-yellow/60 text-2xl" aria-hidden>
+          {fn.emoji}
         </span>
         <h2 className="flex-1 text-[1.15rem] font-semibold">{fn.label}</h2>
-        <span className={`eyebrow rounded-full px-3 py-1.5 !tracking-[0.04em] ${unlocked ? "bg-huddle-yellow" : "bg-mist"}`}>{badge}</span>
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${unlocked ? "bg-huddle-yellow" : "bg-ink/5"}`}>{badge}</span>
       </header>
       <div className="mt-5">
         {unlocked ? children : lockedBody}
@@ -112,7 +111,7 @@ export function AttendeeShell({
           </div>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-xl bg-danger/[0.08] px-3 py-2 font-medium text-danger">
+          <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 font-medium text-red-800">
             {error}
           </p>
         )}

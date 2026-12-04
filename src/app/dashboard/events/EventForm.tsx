@@ -25,7 +25,6 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
   const [error, setError] = useState<string>();
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
-  const hasMore = !!(initial && (initial.endsAtLocal || initial.description || initial.venue || initial.meetingUrl || initial.coverKey));
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setSaved(false);
     setV({ ...v, [k]: e.target.value });
@@ -58,38 +57,38 @@ export function EventForm({ eventId, initial }: { eventId?: string; initial?: Va
   return (
     <form onSubmit={submit} className="space-y-5">
       <Card className="space-y-5">
-        <Field label="Event name">
+        <h2 className="font-serif text-2xl">The basics</h2>
+        <Field label="What's it called?">
           <Input required value={v.title} onChange={set("title")} placeholder="Sunday Service" />
         </Field>
-        <Field label="Starts" hint="Nigeria time">
-          <Input type="datetime-local" required value={v.startsAtLocal} onChange={set("startsAtLocal")} />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="When does it start?" hint="Nigeria time">
+            <Input type="datetime-local" required value={v.startsAtLocal} onChange={set("startsAtLocal")} />
+          </Field>
+          <Field label="When does it end?" hint="Optional">
+            <Input type="datetime-local" value={v.endsAtLocal} onChange={set("endsAtLocal")} />
+          </Field>
+        </div>
+        <Field label="Tell people about it" hint="Optional — a sentence or two is plenty.">
+          <Textarea rows={4} value={v.description} onChange={set("description")} />
         </Field>
-        <details className="group rounded-2xl bg-mist/60 px-4 py-1" open={hasMore}>
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-medium">
-            More details <span className="text-sm font-normal text-slate">optional</span>
-          </summary>
-          <div className="space-y-5 pb-4 pt-2">
-            <Field label="Ends">
-              <Input type="datetime-local" value={v.endsAtLocal} onChange={set("endsAtLocal")} />
-            </Field>
-            <Field label="Description">
-              <Textarea rows={3} value={v.description} onChange={set("description")} />
-            </Field>
-            <Field label="Venue">
-              <Input value={v.venue} onChange={set("venue")} placeholder="Main auditorium" />
-            </Field>
-            <Field label="Online link">
-              <Input type="url" inputMode="url" value={v.meetingUrl} onChange={set("meetingUrl")} placeholder="Zoom, YouTube Live…" />
-            </Field>
-            <Field label="Cover photo">
-              <Input type="file" accept="image/png,image/jpeg" className="py-3" onChange={(e) => setCover(e.target.files?.[0] ?? null)} />
-            </Field>
-          </div>
-        </details>
+      </Card>
+
+      <Card className="space-y-5">
+        <h2 className="font-serif text-2xl">Where</h2>
+        <Field label="Venue" hint="Optional — leave empty for online-only events.">
+          <Input value={v.venue} onChange={set("venue")} placeholder="Main auditorium, Ikeja" />
+        </Field>
+        <Field label="Online meeting link" hint="Optional — Zoom, YouTube Live, Google Meet or Teams.">
+          <Input type="url" inputMode="url" value={v.meetingUrl} onChange={set("meetingUrl")} placeholder="https://" />
+        </Field>
+        <Field label="Cover picture" hint="Optional — JPG or PNG, shown at the top of your event page.">
+          <Input type="file" accept="image/png,image/jpeg" className="py-3" onChange={(e) => setCover(e.target.files?.[0] ?? null)} />
+        </Field>
       </Card>
 
       {error && (
-        <p role="alert" className="rounded-2xl bg-danger/[0.08] px-4 py-3 font-medium text-danger">
+        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 font-medium text-red-800">
           {error}
         </p>
       )}
