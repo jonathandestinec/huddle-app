@@ -10,12 +10,13 @@ import { sendEmail } from "@/lib/email/send";
 import { MagicLinkEmail } from "@/lib/email/templates/MagicLink";
 import { getEnv } from "@/lib/env";
 import { attendeePlugin } from "./attendee-plugin";
+import { authBaseURL } from "./base-url";
 
 const env = getEnv();
 
 export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
-  baseURL: env.BETTER_AUTH_URL,
+  baseURL: authBaseURL(env),
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: { user: schema.user, session: schema.session, account: schema.account, verification: schema.verification },
